@@ -8,6 +8,8 @@ Projet de fan, gratuit, sans lien avec Nintendo, Creatures Inc., GAME FREAK inc.
 
 Ni ROM, ni clé, ni archive, ni modèle, ni texture, ni son, ni animation. Les fichiers produits restent des données de jeu, même convertis ou assemblés : **ne pas les publier**, ni dans ce dépôt, ni dans une « issue », ni dans une « release ». Le `.gitignore` les écarte.
 
+Les quelques captures de `docs/images` servent seulement à montrer le résultat. Elles ne sont pas libres de droit : les personnages appartiennent à leurs ayants droit.
+
 Le dépôt n'explique pas comment extraire un jeu. Les règles sur la copie de ses propres jeux changent d'un pays à l'autre : à vérifier chez soi.
 
 ## Merci

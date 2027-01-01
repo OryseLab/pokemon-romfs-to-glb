@@ -4,6 +4,13 @@
 
 Converts the 3D models from **your own games** (3DS and Switch) into `.glb` files: mesh, skeleton, animations, regular and shiny versions, plus everything a `.glb` cannot describe (flames, gas, crystal, eyelids...), played back by the included viewer.
 
+<table>
+<tr><td align="center"><img src="docs/images/tortank_teracristal_feu.png" width="250" alt="Blastoise, Fire Tera"><br>Blastoise, Fire Tera</td><td align="center"><img src="docs/images/terapagos_stellaire.png" width="250" alt="Terapagos, Stellar Form"><br>Terapagos, Stellar Form</td><td align="center"><img src="docs/images/sylveroy_dynamax.png" width="250" alt="Calyrex, Dynamax"><br>Calyrex, Dynamax</td></tr>
+<tr><td align="center"><img src="docs/images/sulfura_galar.png" width="250" alt="Galarian Moltres"><br>Galarian Moltres</td><td align="center"><img src="docs/images/fantominus.png" width="250" alt="Gastly"><br>Gastly</td></tr>
+</table>
+
+*Screenshots from the included viewer. These Pokémon belong to Nintendo, Creatures and GAME FREAK.*
+
 > **No model, texture, sound or game file is provided here, and none may be added.** See [MENTIONS.en.md](MENTIONS.en.md).
 
 The code, menu and commands are in French. The [glossary](#commands) below translates them.

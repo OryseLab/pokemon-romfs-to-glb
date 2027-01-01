@@ -8,6 +8,8 @@ A free fan project, not affiliated with or endorsed by Nintendo, Creatures Inc.,
 
 No ROM, key, archive, model, texture, sound or animation. The files this project produces are still game data, even once converted or assembled: **do not publish them**, whether in this repository, in an issue or in a release. The `.gitignore` excludes them.
 
+The few screenshots in `docs/images` are only there to show the result. They are not free of rights: the characters belong to their owners.
+
 This repository does not explain how to extract a game. The rules on copying your own games vary from country to country: check those that apply to you.
 
 ## Thanks

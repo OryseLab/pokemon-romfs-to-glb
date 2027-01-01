@@ -4,6 +4,13 @@
 
 Convertit les modèles 3D de **tes propres jeux** (3DS et Switch) en fichiers `.glb` : maillage, squelette, animations, version normale et chromatique, et tout ce qu'un `.glb` ne sait pas décrire (flammes, gaz, cristal, paupières...), rejoué par la visionneuse fournie.
 
+<table>
+<tr><td align="center"><img src="docs/images/tortank_teracristal_feu.png" width="250" alt="Tortank, Téracristal Feu"><br>Tortank, Téracristal Feu</td><td align="center"><img src="docs/images/terapagos_stellaire.png" width="250" alt="Terapagos, forme Stellaire"><br>Terapagos, forme Stellaire</td><td align="center"><img src="docs/images/sylveroy_dynamax.png" width="250" alt="Sylveroy, Dynamax"><br>Sylveroy, Dynamax</td></tr>
+<tr><td align="center"><img src="docs/images/sulfura_galar.png" width="250" alt="Sulfura de Galar"><br>Sulfura de Galar</td><td align="center"><img src="docs/images/fantominus.png" width="250" alt="Fantominus"><br>Fantominus</td></tr>
+</table>
+
+*Captures de la visionneuse fournie. Ces Pokémon appartiennent à Nintendo, Creatures et GAME FREAK.*
+
 > **Aucun modèle, texture, son ou fichier de jeu n'est fourni ici, et aucun ne doit être ajouté.** Voir [MENTIONS.md](MENTIONS.md).
 
 ## Ce projet est gratuit, et il le restera
