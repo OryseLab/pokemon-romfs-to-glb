@@ -1,0 +1,27 @@
+# Données de jeu : jamais dans le dépôt
+ROMS/romfs-*/
+image/
+sons/
+data/
+*.glb
+*.webp
+*.nca
+*.pfs0
+*.gfpak
+*.trpfs
+*.trpfd
+*.trpak
+*.bntx
+*.nsp
+*.xci
+*.3ds
+*.cia
+*.wem
+*.wav
+*.ogg
+*.keys
+# Fabriqué par les scripts
+ROMS/outils/convertisseur_switch/*.ok
+ROMS/outils/photo_modeles/*.ok
+__pycache__/
+*.pyc
