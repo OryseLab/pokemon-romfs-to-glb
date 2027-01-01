@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="Number of models by deviation from the original game, before and after" xmlns:c2pa="http://c2pa.org/manifest"><rect width="760" height="400" fill="#ffffff"/>
+<text x="40" y="32" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#191919">Transferred motion is much closer to the original game</text>
+<text x="40" y="53" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" fill="#666666">Number of models by deviation (1038 models)</text>
+<rect x="40" y="68" width="12" height="12" rx="3" fill="#f47230"/><text x="58" y="79" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" fill="#191919">Local calculation only</text>
+<rect x="215" y="68" width="12" height="12" rx="3" fill="#257de0"/><text x="233" y="79" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" fill="#191919">Selected calculation</text>
+<path d="M61.0 330V270.6Q61.0 266.6 65.0 266.6H103.0Q107.0 266.6 107.0 270.6V330Z" fill="#f47230"/><text x="84.0" y="260.6" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">122</text>
+<path d="M109.0 330V114.6Q109.0 110.6 113.0 110.6H151.0Q155.0 110.6 155.0 114.6V330Z" fill="#257de0"/><text x="132.0" y="104.6" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">422</text>
+<text x="108.0" y="350" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">below 1</text>
+<path d="M197.0 330V244.6Q197.0 240.6 201.0 240.6H239.0Q243.0 240.6 243.0 244.6V330Z" fill="#f47230"/><text x="220.0" y="234.6" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">172</text>
+<path d="M245.0 330V177.0Q245.0 173.0 249.0 173.0H287.0Q291.0 173.0 291.0 177.0V330Z" fill="#257de0"/><text x="268.0" y="167.0" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">302</text>
+<text x="244.0" y="350" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">1 to 5</text>
+<path d="M333.0 330V229.5Q333.0 225.5 337.0 225.5H375.0Q379.0 225.5 379.0 229.5V330Z" fill="#f47230"/><text x="356.0" y="219.5" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">202</text>
+<path d="M381.0 330V222.7Q381.0 218.7 385.0 218.7H423.0Q427.0 218.7 427.0 222.7V330Z" fill="#257de0"/><text x="404.0" y="212.7" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">214</text>
+<text x="380.0" y="350" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">5 to 10</text>
+<path d="M469.0 330V230.5Q469.0 226.5 473.0 226.5H511.0Q515.0 226.5 515.0 230.5V330Z" fill="#f47230"/><text x="492.0" y="220.5" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">198</text>
+<path d="M517.0 330V298.1Q517.0 294.1 521.0 294.1H559.0Q563.0 294.1 563.0 298.1V330Z" fill="#257de0"/><text x="540.0" y="288.1" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">69</text>
+<text x="516.0" y="350" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">10 to 20</text>
+<path d="M605.0 330V155.1Q605.0 151.1 609.0 151.1H647.0Q651.0 151.1 651.0 155.1V330Z" fill="#f47230"/><text x="628.0" y="145.1" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">344</text>
+<path d="M653.0 330V317.9Q653.0 313.9 657.0 313.9H695.0Q699.0 313.9 699.0 317.9V330Z" fill="#257de0"/><text x="676.0" y="307.9" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">31</text>
+<text x="652.0" y="350" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#191919">above 20</text>
+<line x1="40" x2="720" y1="330" y2="330" stroke="#cccccc"/>
+<text x="380.0" y="376" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle" fill="#666666">Mean deviation, in thousandths of the Pokémon's size</text></svg>

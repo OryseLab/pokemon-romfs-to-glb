@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visionneuse 3D</title>
+<!--
+  Deux façons de s'en servir :
+  1. LANCER.bat > « Visionneuse » (ou : python lancer.py voir) : la liste de ta bibliothèque,
+     les lustres Téracristal et le nuage du Dynamax sont lus dans image\modeles_3d.
+  2. Ouvrir cette page directement et y déposer un .glb. Les lustres et le nuage viennent alors de
+     image\modeles_3d\effets\visionneuse_effets.js (fabriqué par lancer.py), cherché dans ce dossier puis
+     dans celui du dessus. Il contient des données du jeu : ne pas le publier.
+  Aucun modèle n'est contenu dans cette page ; rien n'est envoyé sur internet
+  (three.js seul est téléchargé depuis jsdelivr).
+-->
+<style>
+  :root { --fond: #9db2c6; --carte: #f7f9fb; --encre: #16202b; --doux: #55636f; --trait: #c9d3dc; --fort: #1c5d99; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fond); font: 15px/1.4 system-ui, sans-serif; color: var(--encre); overflow: hidden; }
+  body { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  aside { background: var(--carte); border-right: 1px solid var(--trait); padding: 16px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 18px; margin: 0; }
+  #tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #tete button { padding: 4px 10px; font-size: 13px; }
+  label.champ { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
+  input[type=search], select { width: 100%; font: inherit; padding: 8px; border: 1px solid var(--trait); border-radius: 6px; background: #fff; color: inherit; }
+  #liste { height: 200px; padding: 4px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  fieldset label { display: flex; gap: 8px; align-items: center; min-height: 28px; }
+  #scene { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+  #aide { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 19px; pointer-events: none; padding: 20px; }
+  #etat { color: var(--doux); font-size: 13px; min-height: 2.8em; overflow-wrap: anywhere; }
+  #effets { margin: 0; padding-left: 18px; font-size: 13px; }
+  button { font: inherit; padding: 8px 12px; border: 1px solid var(--trait); border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+  #manque { border: 1px solid var(--trait); border-radius: 6px; padding: 10px; font-size: 13px; display: grid; gap: 8px; }
+  #manque p { margin: 0; }
+  :disabled, label:has(:disabled) { opacity: .5; cursor: default; }
+  summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+  :focus-visible { outline: 3px solid var(--fort); outline-offset: 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: 55vh minmax(0, 1fr); } aside { order: 2; border-right: 0; border-top: 1px solid var(--trait); } }
+</style>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<aside>
+  <div id="tete"><h1>Visionneuse 3D</h1><button id="langue" type="button" lang="en">English</button></div>
+  <div id="biblio" hidden>
+    <label class="champ">Chercher (nom ou numéro)<input id="cherche" type="search" autocomplete="off"></label>
+    <select id="liste" size="9" aria-label="Modèles"></select>
+  </div>
+  <label class="champ">Ouvrir un fichier .glb<input id="fichier" type="file" accept=".glb"></label>
+  <div id="manque" hidden>
+    <p>Lustres et nuage Dynamax pas encore convertis : lance les étapes « tera » et « dynamax » de LANCER.bat. Ils se chargeront tout seuls. S'ils sont ailleurs, choisis leur dossier (<b>effets</b>).</p>
+    <button id="choisir" type="button">Choisir le dossier</button><input id="dossier" type="file" webkitdirectory hidden>
+  </div>
+  <label class="champ">Animation<select id="anim"></select></label>
+  <label class="champ" id="ligne-forme" hidden>Forme<select id="forme"></select></label>
+  <label class="champ">Type Téracristal<select id="tera"></select></label>
+  <fieldset>
+    <label><input id="peau" type="checkbox"> Téracristal</label>
+    <label><input id="dynamax" type="checkbox"> Dynamax</label>
+    <label><input id="chroma" type="checkbox"> Chromatique</label>
+    <label><input id="occlusion" type="checkbox" checked> Occlusion ambiante (Violet, Z-A, Arceus)</label>
+    <label><input id="pause" type="checkbox"> Figer</label>
+  </fieldset>
+  <button id="recentrer" type="button">Recentrer</button>
+  <div id="etat" role="status"></div>
+  <details><summary>Effets joués par la page</summary><ul id="effets"></ul></details>
+</aside>
+<main id="scene"><div id="aide">Dépose un fichier .glb ici</div></main>
+<script src="effets.js"></script>
+<script src="langue.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const E = window.EFFETS, $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
+
+// --- Langue : français par défaut ; anglais avec le bouton ou ?lang=en (textes dans langue.js)
+let langue = params.get('lang') || 'fr';
+try { langue = params.get('lang') || localStorage.getItem('langue') || 'fr'; } catch (e) { /* stockage refusé : français */ }
+const t = (fr, ...x) => ((langue === 'en' && window.ANGLAIS && window.ANGLAIS[fr]) || fr).replace(/\{(\d)\}/g, (_, i) => x[i]);
+const poses = new Map(), origines = new WeakMap();
+function pose(el, fr, ...x) { poses.set(el, [fr, x]); el.textContent = fr ? t(fr, ...x) : ''; }   // message qui change, retraduit avec la page
+const option = (fr) => { const o = new Option(t(fr), fr); origines.set(o.firstChild, fr); return o; };
+function traduit() {
+  document.documentElement.lang = langue; document.title = t('Visionneuse 3D');
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, (n) => (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) || n.parentNode.closest('#liste, #anim, #langue') || poses.has(n.parentNode) ? 2 : 1));
+  for (let n; (n = w.nextNode());) { if (!origines.has(n)) origines.set(n, n.data); const o = origines.get(n), k = o.trim(); if (k) n.data = o.replace(k, () => t(k)); }
+  for (const [el, [fr, x]] of poses) if (el.isConnected) el.textContent = fr ? t(fr, ...x) : ''; else poses.delete(el);
+  $('liste').setAttribute('aria-label', t('Modèles')); $('langue').textContent = langue === 'en' ? 'Français' : 'English'; $('langue').lang = langue === 'en' ? 'fr' : 'en';
+}
+$('langue').onclick = () => { langue = langue === 'en' ? 'fr' : 'en'; try { localStorage.setItem('langue', langue); } catch (e) { /* choix non gardé */ } traduit(); };
+
+// --- Textures lues directement dans le .glb : three.js passe sinon par des adresses « blob: », que
+// certains navigateurs ou extensions bloquent (modèle blanc et gris).
+const compte = { ok: 0, ratees: 0 };
+function imagesDirectes(parser) {
+  const lues = new Map();
+  const dOrigine = parser.loadImageSource.bind(parser);
+  parser.loadImageSource = (i, chargeur) => {
+    const def = parser.json.images[i];
+    if (def.bufferView === undefined) return dOrigine(i, chargeur);
+    if (lues.has(i)) return lues.get(i).then((t) => t.clone());
+    const p = (async () => {
+      const vue = await parser.getDependency('bufferView', def.bufferView);
+      const t = new THREE.Texture(await createImageBitmap(new Blob([vue], { type: def.mimeType }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
+      t.userData.mimeType = def.mimeType; t.needsUpdate = true; compte.ok++;
+      return t;
+    })().catch((e) => { compte.ratees++; throw e; });
+    lues.set(i, p);
+    return p;
+  };
+  return { name: 'images_directes' };
+}
+
+// --- Scène. « stencil » : indispensable au gaz (gaz3D) et aux coques transparentes (coques3D).
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0, 0);
+$('scene').prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb4bcc4, 2.1));
+const soleil = new THREE.DirectionalLight(0xffffff, 1.5); soleil.position.set(-2, 4, 3); scene.add(soleil);
+const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 10000);
+const orbite = new OrbitControls(camera, renderer.domElement);
+const loader = new GLTFLoader().register(imagesDirectes);
+// v : tout ce que les effets lisent ou modifient (même forme que dans la visionneuse d'origine)
+const v = { THREE, T: THREE, loader, renderer, scene, camera, mixer: null, objet: null, gltf: null, fichier: '', morceaux: [], tempsEtoiles: { value: 0 } };
+E.CBT.v = v;                                             // vue lue par les particules et par le Dynamax
+let octets = null, nom = '', charge = 0, action = null, geant = null;
+
+// Formes rangées dans un seul fichier (les autres formes ont chacune leur .glb)
+const FORMES = {
+  716: ['Paisible', 'Déchaîné'],
+  869: ['Lait Vanille', 'Lait Ruby', 'Lait Matcha', 'Lait Menthe', 'Lait Citron', 'Lait Salé', 'Mélange Ruby', 'Mélange Caramel', 'Mélange Tricolore'],
+};
+const SUCRES = ['Fraise', 'Baie', 'Cœur', 'Étoile', 'Trèfle', 'Fleur', 'Ruban'];
+function identite(f) {   // « 0006_Dracaufeu_f01.glb » -> numéro, forme, Gigamax
+  const m = /^(\d{4})_/.exec(f), fo = /_f(\d+)/.exec(f);
+  return { n: m ? +m[1] : 0, forme: fo ? +fo[1] : 0, gmax: /_gmax/.test(f) };
+}
+
+async function affiche(garde) {
+  if (!octets) return;
+  const jeton = ++charge, choisie = garde ? $('anim').selectedIndex : 0;
+  pose($('etat'), 'Chargement...'); compte.ok = compte.ratees = 0;
+  try {
+    const gltf = await loader.parseAsync(octets.slice(0), '');
+    if (jeton !== charge) return;
+    E.nouveauModele();
+    const id = identite(nom), sous = $('ligne-forme').hidden ? 0 : $('forme').selectedIndex;
+    if (v.lustre) { scene.remove(v.lustre.objet); v.lustre = null; }
+    v.masqueTera = null; finGeant();
+    if (v.objet) { scene.remove(v.objet); E.libere3D(v.objet); }
+    const objet = gltf.scene, terre = id.n === 1017 && id.forme >= 4;
+    Object.assign(v, { gltf, objet, fichier: nom, mixer: new THREE.AnimationMixer(objet), volutes: null, textures: null, texturesDecalees: null, clipEtat: null,
+      ogerpon: id.n === 1017, lustreVertical: id.n === 774, terapagosStellaire: id.n === 1024 && id.forme === 2,
+      teraForce: terre ? E.teraForce3D(id.n, id.forme) : '', sansLustre: terre, etat: id.n === 716 ? (sous ? 'dechaine' : 'calme') : null });
+    // 1. matériaux (normal ou chromatique), puis tous les effets de shader
+    await E.variante3D(v, gltf, $('chroma').checked ? 'shiny' : 'normal');
+    await E.occlusion3D(v, gltf, $('occlusion').checked);
+    // 2. cas particuliers : Charmilly (lait x sucre), Ogerpon (cape et masque)
+    if (id.n === 869) await E.morceauxDeForme3D(869, id.forme * 7 + sous, objet, gltf);
+    if (id.n === 1017) { E.masqueOgerpon3D(objet, terre); E.capeOgerpon3D(objet, id.forme % 4); }
+    if (jeton !== charge) return;
+    objet.rotation.set(0, -Math.PI / 5, 0); scene.add(objet);
+    // 3. morceaux qui apparaissent et disparaissent (poids >= 0,5 = caché)
+    v.morceaux = [];
+    objet.traverse((o) => { if (o.isMesh && o.morphTargetInfluences?.length === 1 && o.userData.visible !== false) v.morceaux.push(o); });
+    $('anim').replaceChildren(...gltf.animations.map((a, k) => new Option(a.name, k)));
+    if (gltf.animations.length) $('anim').selectedIndex = Math.max(0, choisie);
+    joue($('anim').selectedIndex);
+    if (!garde) { mesure(); cadre(true); }
+    await tera(); await dynamax();
+    listeEffets(gltf);
+    $('aide').hidden = true;
+    pose($('etat'), '{0} : {1} animation(s), {2} texture(s)' + (compte.ratees ? ' ; {3} illisible(s) dans ce navigateur' : ''), nom, gltf.animations.length, compte.ok, compte.ratees);
+    window.prete = nom;
+  } catch (e) { console.error(e); pose($('etat'), 'Fichier illisible : {0}', e.message); window.prete = 'erreur'; }
+}
+function joue(i) {
+  const clip = v.gltf && v.gltf.animations[i];
+  if (!v.mixer) return;
+  v.mixer.stopAllAction(); action = null;
+  if (clip) { action = v.mixer.clipAction(clip); action.play(); }
+  v.boucles = E.bouclesVivantes3D(v.mixer, v.gltf.animations, THREE, v.fichier, clip);   // loop01 / loop02 du jeu, en continu
+  E.pistesTextures3D(v, v.gltf, action);
+  v.mixer.update(0); E.visibilite3D(v);
+}
+// --- Cadrage : le modèle entier, sur toute l'animation choisie, selon la largeur ET la hauteur de la fenêtre
+let boite = new THREE.Box3(), bouge = false;
+orbite.addEventListener('start', () => { bouge = true; });
+function mesure() {
+  const d = action ? action.getClip().duration : 0, n = d > 0 ? 5 : 1, t0 = action ? action.time : 0;
+  boite = new THREE.Box3();
+  for (let k = 0; k < n; k++) { if (action) { action.time = d * k / n; v.mixer.update(0); } E.tapisRoulant3D(v); E.visibilite3D(v); boite.union(E.boite3D(THREE, v.objet)); }
+  if (action) { action.time = t0; v.mixer.update(0); }
+  const t = boite.getSize(new THREE.Vector3());
+  v.cadrage = { centre: boite.getCenter(new THREE.Vector3()), position: camera.position.clone(), taille: Math.max(t.x, t.y, t.z) };
+}
+function cadre(face) {
+  if (!v.objet || boite.isEmpty()) return;
+  const b = boite.clone();
+  if (geant && geant.nuage) objetNuage(0.001);              // le nuage prend sa place avant d'être mesuré
+  for (const o of [v.lustre && v.lustre.objet, geant && geant.nuage && geant.nuage.groupe]) if (o) { o.updateMatrixWorld(true); const x = E.boite3D(THREE, o), t = x.getSize(new THREE.Vector3()); if (!x.isEmpty() && Math.max(t.x, t.y, t.z) < 6 * v.cadrage.taille) b.union(x); }
+  const c = b.getCenter(new THREE.Vector3()), t = b.getSize(new THREE.Vector3()), tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const d = (Math.max(t.y / 2 / tan, Math.max(t.x, t.z) / 2 / (tan * camera.aspect)) + Math.max(t.x, t.z) / 2) * 1.05;
+  const dir = face ? new THREE.Vector3(0, 0.08, 1) : camera.position.clone().sub(orbite.target);
+  camera.near = d / 100; camera.far = d * 100; camera.updateProjectionMatrix();
+  camera.position.copy(c).addScaledVector(dir.normalize(), d); orbite.target.copy(c); orbite.update();
+  if (face) bouge = false;
+}
+async function tera() {
+  if (!v.objet) return;
+  v.teraCombat = $('peau').checked ? $('tera').value : '';
+  const c = camera.position.clone(), garde = v.cadrage;
+  await E.tera3D(v);
+  v.cadrage = garde; camera.position.copy(c); cadre(false);            // cadré avec le lustre
+  if (v.teraCombat && !v.lustre && !v.masqueTera && !v.sansLustre) pose($('etat'), 'Lustre introuvable : lance l\'étape « tera ».');
+}
+// Dynamax : nuage et peau rouge (bleus pour Sylveroy). Le Pokémon garde sa taille, on lui donne ce que cbtNuage attend
+function finGeant() { if (geant) { E.cbtAuraDynamax(geant, false); E.cbtOteNuage(geant); geant = null; E.CBT.pokes[0] = null; } }
+async function dynamax() {
+  finGeant();
+  if (!$('dynamax').checked || !v.objet) { cadre(false); return; }
+  const id = identite(nom), objet = v.objet, t = new THREE.Box3().setFromObject(objet).getSize(new THREE.Vector3());
+  const os = objet.getObjectByName('EffGcloud01'), groupe = new THREE.Group();
+  geant = { THREE, cote: 0, info: [id.n, id.forme, id.gmax ? 1 : 0], espece: [id.n, id.forme, id.gmax ? 1 : 0], geant: true, but: 1, taille: 1, ech: 1, brut: t.y, hautBase: t.y, largeBase: Math.max(t.x, t.z), objet, groupe, gltf: v.gltf, repos: 0, action };
+  if (os) geant.nuageDroit = os.getWorldQuaternion(new THREE.Quaternion()); else geant.tete = E.cbtTete(geant);
+  E.CBT.pokes[0] = geant;
+  try { await E.cbtNuage(geant); } catch (e) { console.error(e); finGeant(); pose($('etat'), 'Nuage introuvable : lance l\'étape « dynamax ».'); }
+  if (geant) E.cbtAuraDynamax(geant, true);
+  cadre(false);
+}
+// Ce que la page ajoute au .glb (voir docs/SHADERS.md)
+function listeEffets(gltf) {
+  const J = gltf.parser.json, ex = J.extras || {}, L = new Set();
+  const cles = { flamme: 'Flammes recalculées', meches: 'Mèches de flamme', gaz_masque: 'Gaz vu à travers un pochoir', paupieres: 'Paupières', effet_etoiles: 'Points de lumière qui défilent', couche_multipliee: 'Deuxième couche de couleur', lumiere_melange: 'Lumière mélangée à la base', bruit_montant: 'Brume montante', coulee: 'Lave qui coule', melange: 'Lueurs additives' };
+  for (const m of J.materials || []) { const u = m.extras || {}; for (const k in cles) if (u[k]) L.add(cles[k]); if ((u.textures_jeu || []).some((x) => /^(AOMap|OcclusionMap)$/.test(x.role))) L.add('Occlusion ambiante du jeu'); for (const s of (u.parametres_jeu || {}).shaders || []) L.add('Shader du jeu : {0}|' + s); }
+  if (ex.boucle_volutes) L.add('Volutes intermittentes'); if (ex.textures_animees_permanentes) L.add('Motifs qui défilent');
+  $('effets').replaceChildren(...[...L].sort().map((l) => { const li = document.createElement('li'); pose(li, ...l.split('|')); return li; }));
+}
+function formes() {
+  const id = identite(nom), l = id.n === 869 ? SUCRES : id.n === 716 ? FORMES[716] : [];
+  $('ligne-forme').hidden = !l.length; $('forme').replaceChildren(...l.map(option));
+}
+async function prend(buf, n) { octets = buf; nom = n; formes(); await affiche(false); }
+
+$('tera').append(...Object.keys(E.CODES_TERA).map(option));
+traduit();
+$('fichier').onchange = async (e) => { const f = e.target.files[0]; if (f) prend(await f.arrayBuffer(), f.name); };
+$('anim').onchange = (e) => { joue(e.target.selectedIndex); if (geant) geant.action = action; if (v.objet) { mesure(); if (!bouge) cadre(false); } };
+$('recentrer').onclick = () => cadre(true);
+$('chroma').onchange = $('forme').onchange = () => affiche(true);
+$('occlusion').onchange = () => { if (v.gltf) E.occlusion3D(v, v.gltf, $('occlusion').checked); };
+// Téracristal et Dynamax s'excluent, comme dans les jeux. Choisir un type allume le Téracristal.
+$('peau').onchange = async () => { if ($('peau').checked && $('dynamax').checked) { $('dynamax').checked = false; await dynamax(); } await tera(); };
+$('tera').onchange = () => { $('peau').checked = true; $('peau').onchange(); };
+$('dynamax').onchange = async () => { if ($('dynamax').checked && $('peau').checked) { $('peau').checked = false; await tera(); } await dynamax(); };
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', async (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) prend(await f.arrayBuffer(), f.name); });
+
+// --- Bibliothèque et effets : par le serveur local, ou dans le dossier choisi à la main
+const racine = params.get('racine') || '../', BASE = 'image/modeles_3d/', fichiers = new Map(), adresses = new Map(), lit = window.fetch.bind(window);
+const local = (u) => { const t = decodeURIComponent(String(u)), i = t.indexOf(BASE); if (i < 0) return undefined;
+  const c = t.slice(i + BASE.length), f = fichiers.get(c);
+  if (typeof f !== 'string') return f;
+  const b = new Blob([Uint8Array.from(atob(f), (x) => x.charCodeAt(0))]); fichiers.set(c, b); return b;   // décodé au premier usage
+};
+window.fetch = (u, o) => { const f = typeof u === 'string' && fichiers.size ? local(u) : null; return f ? Promise.resolve(new Response(f)) : lit(u, o); };
+THREE.DefaultLoadingManager.setURLModifier((u) => { const f = fichiers.size && !/^(blob|data):/.test(u) ? local(u) : null; if (!f) return u; if (!adresses.has(f)) adresses.set(f, URL.createObjectURL(f)); return adresses.get(f); });
+$('choisir').onclick = () => $('dossier').click();
+$('dossier').onchange = async (e) => {
+  fichiers.clear();
+  for (const f of e.target.files) {                       // accepte image, modeles_3d, effets ou un dossier au-dessus
+    const c = '/' + f.webkitRelativePath, m = /\/modeles_3d\/(.+)$/.exec(c) || /\/(effets\/.+)$/.exec(c);
+    if (m) fichiers.set(m[1], f);
+  }
+  E.oublie(); await cherche();
+  if (!$('manque').hidden) pose($('etat'), 'Ce dossier ne contient pas les effets : choisis image\\modeles_3d\\effets.');
+};
+async function cherche() {
+  E.racine(racine);
+  const json = (f) => window.fetch(racine + BASE + f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [effets, j] = await Promise.all([json('effets/lustres_tera/teracristal.json'), json('final/chimere/index.json')]);
+  $('manque').hidden = !!effets; for (const x of ['tera', 'peau', 'dynamax']) $(x).disabled = !effets;
+  const ouvre = async (f) => { pose($('etat'), 'Chargement...'); const r = await window.fetch(racine + BASE + 'final/chimere/' + encodeURIComponent(f)); if (r.ok) await prend(await r.arrayBuffer(), f); else pose($('etat'), 'Introuvable : {0}', f); };
+  const tous = Object.keys(j || {}).filter((f) => j[f].etat === 'ok').sort();
+  const simple = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const filtre = () => { const q = simple($('cherche').value.trim()); $('liste').replaceChildren(...tous.filter((f) => simple(f).includes(q)).slice(0, 400).map((f) => new Option(f.replace(/\.glb$/, '').replace(/_/g, ' '), f))); };
+  if (tous.length) { $('biblio').hidden = false; filtre(); $('cherche').oninput = filtre; $('liste').onchange = (e) => ouvre(e.target.value); pose($('aide'), 'Choisis un modèle, ou dépose un .glb'); }
+  return ouvre;
+}
+// Lustres et nuage réunis par lancer.py ; un <script> se lit aussi sans serveur, pas un fetch
+const script = (u) => new Promise((fin) => { const s = document.createElement('script'); s.src = u; s.onload = () => fin(true); s.onerror = () => { s.remove(); fin(false); }; document.head.append(s); });
+async function effetsLocaux() {
+  if (location.protocol !== 'file:') return;                // avec le serveur, chaque fichier est lu à la demande
+  for (const d of [racine, racine + '../']) if (await script(d + BASE + 'effets/visionneuse_effets.js')) break;
+  for (const k in window.EFFETS_LOCAUX || {}) fichiers.set(k, window.EFFETS_LOCAUX[k]);
+  window.EFFETS_LOCAUX = null;
+}
+effetsLocaux().then(cherche).then((ouvre) => {
+  if (params.get('tera')) { $('tera').value = params.get('tera'); $('peau').checked = true; }
+  for (const c of ['dynamax', 'chroma', 'pause']) if (params.get(c)) $(c).checked = true;
+  if ($('dynamax').checked) $('peau').checked = false;
+  if (params.get('modele')) ouvre(params.get('modele'));
+});
+
+const horloge = new THREE.Clock(), taille = new THREE.Vector2();
+renderer.setAnimationLoop(() => {
+  const w = $('scene').clientWidth, h = $('scene').clientHeight;
+  renderer.getSize(taille);
+  if (w && h && (taille.x !== w || taille.y !== h)) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (!bouge) cadre(false); }
+  const dt = $('pause').checked ? 0 : Math.min(horloge.getDelta(), 0.1);
+  if ($('pause').checked) horloge.getDelta();
+  if (v.objet && v.mixer && v.textures) {
+    v.mixer.update(dt); E.tapisRoulant3D(v);              // marche, course : le Pokémon reste sur place
+    if (v.lustre) E.majLustre3D(v, dt);
+    E.majTeraFx(v, dt);
+    if (v.masqueTera) E.majMasqueTera3D(v, dt);
+    if (geant) { objetNuage(dt); E.CBT_AURA_DYN.temps.value += dt; }
+    E.visibilite3D(v); E.textures3D(v, dt); v.tempsEtoiles.value += dt;
+  }
+  E.renduTera3D(renderer, scene, camera);                 // l'image, plus le halo du Téracristal quand il y en a un
+});
+function objetNuage(dt) { if (geant.nuage) E.cbtAnimeNuage(geant, dt); }
+window.vue = v;
+</script>
+</body>
+</html>

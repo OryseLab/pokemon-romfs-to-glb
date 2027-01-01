@@ -1,0 +1,1872 @@
+{
+ "note": "Correctifs appliques par assembler_chimere.py pendant la fabrication (voir correctifs.py). Une ligne par modele.",
+ "modeles": {
+  "0003_Florizarre": [
+   {
+    "regle": "bouche_du_maillage"
+   }
+  ],
+  "0003_Florizarre_femelle": [
+   {
+    "regle": "bouche_du_maillage"
+   }
+  ],
+  "0009_Tortank": [
+   {
+    "regle": "os_en_pose",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "ZA_",
+    "forcer": [
+     "LToeA",
+     "RToeA"
+    ]
+   }
+  ],
+  "0019_Rattata_f01": [
+   {
+    "regle": "regard_recentre",
+    "decalages": {
+     "Eye": 0.25,
+     "LIris": -5.75,
+     "RIris": 2.25
+    }
+   },
+   {
+    "regle": "animations_retirees",
+    "prefixe": "BDSP_"
+   }
+  ],
+  "0020_Rattatac_f01": [
+   {
+    "regle": "animations_retirees",
+    "prefixe": "BDSP_"
+   }
+  ],
+  "0025_Pikachu_f12": [
+   {
+    "regle": "gemme_lady"
+   }
+  ],
+  "0027_Sabelette_f01": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 41.09,
+    "os": {
+     "RFingerC": "right_ring",
+     "LFingerC": "left_ring",
+     "LFingerA": "left_middle",
+     "LFingerB": "left_index",
+     "RFingerA": "right_middle",
+     "RFingerB": "right_index"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0052_Miaouss_f01": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "za",
+    "hauteur": 37.31,
+    "os": {
+     "RFingerC1": "right_ring_01",
+     "LFingerC1": "left_ring_01",
+     "RFingerA1": "right_middle_01",
+     "LFingerA1": "left_middle_01",
+     "RFingerC2": "right_ring_02",
+     "LFingerC2": "left_ring_02",
+     "RFingerA2": "right_middle_02",
+     "LFingerA2": "left_middle_02",
+     "LFingerC3": "left_ring_03",
+     "RFingerC3": "right_ring_03",
+     "LFingerA3": "left_middle_03",
+     "RFingerA3": "right_middle_03",
+     "LFingerB1": "left_index_01",
+     "LFingerB2": "left_index_02",
+     "LFingerB3": "left_index_03",
+     "RFingerB1": "right_index_01",
+     "RFingerB2": "right_index_02",
+     "RFingerB3": "right_index_03"
+    },
+    "prefixe": "ZA"
+   }
+  ],
+  "0065_Alakazam_f01": [
+   {
+    "regle": "teinte_cristaux"
+   }
+  ],
+  "0069_Chetiflor": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "za",
+    "hauteur": 0.56,
+    "os": {
+     "RToeB2": "right_foot_finger_c_02",
+     "LFeelerA": "left_jaw_b",
+     "RFeelerA": "right_jaw_b",
+     "FeelerA": "lower_jaw",
+     "RToeB4": "right_foot_finger_e",
+     "FeelerB": "upper_jaw",
+     "LFeeler": "left_jaw_a",
+     "LFeelerB": "left_jaw_c",
+     "RFeeler": "right_jaw_a",
+     "RFeelerB": "right_jaw_c"
+    },
+    "prefixe": "ZA"
+   }
+  ],
+  "0076_Grolem_f01": [
+   {
+    "regle": "matiere",
+    "materiau": "RockInc",
+    "image_du_jeu": "pm0076_61_BodyB1.tga"
+   }
+  ],
+  "0099_Krabboss_gmax": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0109_Smogo": [
+   {
+    "regle": "animations_recopiees",
+    "jeu": "violet",
+    "attente": "BDSP_ba10_waitA01",
+    "libres": [
+     "Waist",
+     "Waist_tr"
+    ]
+   }
+  ],
+  "0110_Smogogo": [
+   {
+    "regle": "animations_recopiees",
+    "jeu": "violet",
+    "attente": "BDSP_ba10_waitA01",
+    "libres": [
+     "Waist",
+     "Waist_tr"
+    ]
+   }
+  ],
+  "0110_Smogogo_f01": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop",
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0115_Kangourex": [
+   {
+    "regle": "os_en_pose",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "ZA_",
+    "forcer": [
+     "LToeB",
+     "RToeB"
+    ]
+   }
+  ],
+  "0121_Staross_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   }
+  ],
+  "0123_Insecateur": [
+   {
+    "regle": "matiere",
+    "materiau": "BodyRediba",
+    "base": [
+     1,
+     0.85,
+     0.55,
+     0.75
+    ],
+    "sans": [
+     "coque"
+    ]
+   }
+  ],
+  "0123_Insecateur_femelle": [
+   {
+    "regle": "matiere",
+    "materiau": "BodyRediba",
+    "base": [
+     1,
+     0.85,
+     0.55,
+     0.75
+    ],
+    "sans": [
+     "coque"
+    ]
+   }
+  ],
+  "0128_Tauros_f01": [
+   {
+    "regle": "animations_retirees",
+    "prefixe": "BDSP_"
+   }
+  ],
+  "0128_Tauros_f02": [
+   {
+    "regle": "animations_retirees",
+    "prefixe": "BDSP_"
+   }
+  ],
+  "0128_Tauros_f03": [
+   {
+    "regle": "animations_retirees",
+    "prefixe": "BDSP_"
+   }
+  ],
+  "0131_Lokhlass_gmax": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0149_Dracolosse_f01": [
+   {
+    "regle": "teinte_cristaux"
+   }
+  ],
+  "0181_Pharamp_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   },
+   {
+    "regle": "lumiere_attaque",
+    "materiau": "body_b_01",
+    "force": 1.3
+   }
+  ],
+  "0187_Granivol": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop"
+    }
+   }
+  ],
+  "0198_Cornebre": [
+   {
+    "regle": "morceau_montre",
+    "morceaux": [
+     "body_a_mesh"
+    ]
+   },
+   {
+    "regle": "os_en_pose",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "SV_",
+    "forcer": []
+   },
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 0.34,
+    "os": {
+     "LFingerC1": "left_foot_ring_01",
+     "RFingerC1": "right_foot_ring_01",
+     "LFingerB1": "left_foot_middle_01",
+     "RFingerB1": "right_foot_middle_01",
+     "LFingerA1": "left_foot_index_01",
+     "RFingerA1": "right_foot_index_01",
+     "LFingerA2": "left_foot_index_02",
+     "LFingerB2": "left_foot_middle_02",
+     "LFingerC2": "left_foot_ring_02",
+     "RFingerA2": "right_foot_index_02",
+     "RFingerB2": "right_foot_middle_02",
+     "RFingerC2": "right_foot_ring_02"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0198_Cornebre_f01": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 0.34,
+    "os": {
+     "LFingerC1": "left_foot_ring_01",
+     "RFingerC1": "right_foot_ring_01",
+     "LFingerB1": "left_foot_middle_01",
+     "RFingerB1": "right_foot_middle_01",
+     "LFingerA1": "left_foot_index_01",
+     "RFingerA1": "right_foot_index_01",
+     "LFingerA2": "left_foot_index_02",
+     "LFingerB2": "left_foot_middle_02",
+     "LFingerC2": "left_foot_ring_02",
+     "RFingerA2": "right_foot_index_02",
+     "RFingerB2": "right_foot_middle_02",
+     "RFingerC2": "right_foot_ring_02"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0198_Cornebre_femelle": [
+   {
+    "regle": "morceau_montre",
+    "morceaux": [
+     "body_a_mesh"
+    ]
+   },
+   {
+    "regle": "os_en_pose",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "SV_",
+    "forcer": []
+   },
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 0.34,
+    "os": {
+     "LFingerC1": "left_foot_ring_01",
+     "RFingerC1": "right_foot_ring_01",
+     "LFingerB1": "left_foot_middle_01",
+     "RFingerB1": "right_foot_middle_01",
+     "LFingerA1": "left_foot_index_01",
+     "RFingerA1": "right_foot_index_01",
+     "LFingerA2": "left_foot_index_02",
+     "LFingerB2": "left_foot_middle_02",
+     "LFingerC2": "left_foot_ring_02",
+     "RFingerA2": "right_foot_index_02",
+     "RFingerB2": "right_foot_middle_02",
+     "RFingerC2": "right_foot_ring_02"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0208_Steelix_f01": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   },
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_d"
+    ]
+   }
+  ],
+  "0211_Qwilfish": [
+   {
+    "regle": "os_en_place",
+    "os": [
+     "Jaw1_ssc",
+     "Jaw2_ssc"
+    ],
+    "prefixe": "ZA_"
+   }
+  ],
+  "0212_Cizayox": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0212_Cizayox_femelle": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0214_Scarhino": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0214_Scarhino_femelle": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0218_Limagma": [
+   {
+    "regle": "os_en_place",
+    "os": [
+     "LFeeler1",
+     "LFeeler1_tr",
+     "LFeeler1_ssc",
+     "LFeeler1_tr_ssc",
+     "LFeeler2",
+     "LFeeler2_tr",
+     "LFeeler2_ssc",
+     "LFeeler2_tr_ssc",
+     "RFeeler1",
+     "RFeeler1_tr",
+     "RFeeler1_ssc",
+     "RFeeler1_tr_ssc",
+     "RFeeler2",
+     "RFeeler2_tr",
+     "RFeeler2_ssc",
+     "RFeeler2_tr_ssc"
+    ],
+    "prefixe": "SV_",
+    "tout": true
+   }
+  ],
+  "0219_Volcaropod": [
+   {
+    "regle": "machoire_recalee",
+    "tete": "Head_tr",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "SV_"
+   },
+   {
+    "regle": "os_en_place",
+    "os": [
+     "LFeeler1",
+     "LFeeler1_ssc",
+     "LFeeler1_tr",
+     "LFeeler1_tr_ssc",
+     "LFeeler2",
+     "LFeeler2_ssc",
+     "LFeeler2_tr",
+     "LFeeler2_tr_ssc",
+     "LFeeler3",
+     "LFeeler3_ssc",
+     "RFeeler1",
+     "RFeeler1_ssc",
+     "RFeeler1_tr",
+     "RFeeler1_tr_ssc",
+     "RFeeler2",
+     "RFeeler2_ssc",
+     "RFeeler2_tr",
+     "RFeeler2_tr_ssc",
+     "RFeeler3",
+     "RFeeler3_ssc"
+    ],
+    "prefixe": "SV_",
+    "tout": true
+   }
+  ],
+  "0244_Entei": [
+   {
+    "regle": "os_en_pose",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "SV_",
+    "forcer": [],
+    "vivants": "^[LR]HairC"
+   }
+  ],
+  "0245_Suicune": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_terre_": "SV_terre_loop01_loop",
+     "SV_nage_": "SV_nage_loop01_loop"
+    }
+   }
+  ],
+  "0250_Ho_Oh": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "r_eye",
+     "l_eye"
+    ]
+   }
+  ],
+  "0257_Brasegali_f01": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "fire"
+    ]
+   }
+  ],
+  "0258_Gobou": [
+   {
+    "regle": "os_en_place",
+    "os": [
+     "Jaw_ssc"
+    ],
+    "prefixe": "ZA_"
+   }
+  ],
+  "0267_Charmillon": [
+   {
+    "regle": "calque_eteint",
+    "materiaux": [
+     "Bug_calque"
+    ]
+   }
+  ],
+  "0267_Charmillon_f01": [
+   {
+    "regle": "calque_eteint",
+    "materiaux": [
+     "Bug_calque"
+    ]
+   }
+  ],
+  "0267_Charmillon_femelle": [
+   {
+    "regle": "calque_eteint",
+    "materiaux": [
+     "Bug_calque"
+    ]
+   }
+  ],
+  "0302_Tenefix_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   },
+   {
+    "regle": "matiere",
+    "materiau": "body_b_01",
+    "mode": "BLEND",
+    "alpha": 0.72
+   }
+  ],
+  "0307_Meditikka": [
+   {
+    "regle": "visage",
+    "cases": {
+     "Mouth": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "0308_Charmina_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   },
+   {
+    "regle": "matiere",
+    "materiau": "body_a_00",
+    "base": [
+     0.8,
+     0.8,
+     0.8,
+     1
+    ],
+    "emission": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   }
+  ],
+  "0327_Spinda": [
+   {
+    "regle": "taches_spinda"
+   }
+  ],
+  "0331_Cacnea": [
+   {
+    "regle": "os_en_place",
+    "os": [
+     "Jaw_ssc"
+    ],
+    "prefixe": "SV_"
+   }
+  ],
+  "0354_Branette": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "za",
+    "hauteur": 0.91,
+    "os": {
+     "LFingerC": "left_ring",
+     "RFingerC": "right_ring",
+     "RFingerB": "right_middle",
+     "LFingerB": "left_middle",
+     "LFingerA": "left_index",
+     "RFingerA": "right_index"
+    },
+    "prefixe": "ZA"
+   }
+  ],
+  "0356_Teraclope": [
+   {
+    "regle": "matiere",
+    "materiau": "Eye",
+    "base": [
+     0.35,
+     0.35,
+     0.35,
+     1
+    ],
+    "emission": [
+     0.62,
+     0.62,
+     0.62
+    ],
+    "saturation": 2.2
+   }
+  ],
+  "0362_Oniglali_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   },
+   {
+    "regle": "crane_blanc",
+    "materiau": "body_a_00"
+   }
+  ],
+  "0382_Kyogre_f01": [
+   {
+    "regle": "contour_retourne",
+    "materiaux": [
+     "body_b_00"
+    ]
+   }
+  ],
+  "0384_Rayquaza_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   },
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "beam_a",
+     "beam_b"
+    ]
+   }
+  ],
+  "0386_Deoxys": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 141.1,
+    "os": {
+     "LFingerD1": "left_ring_01",
+     "RFingerD1": "right_ring_01",
+     "RFingerA2": "right_thumb_02",
+     "LFingerA2": "left_thumb_02",
+     "LFingerE1": "left_pinky_01",
+     "RFingerE1": "right_pinky_01",
+     "LFingerB1": "left_index_01",
+     "RFingerB1": "right_index_01",
+     "LFingerC1": "left_middle_01",
+     "RFingerC1": "right_middle_01",
+     "LFingerC2": "left_middle_02",
+     "RFingerC2": "right_middle_02",
+     "LFingerD2": "left_ring_02",
+     "RFingerD2": "right_ring_02",
+     "LFingerB2": "left_index_02",
+     "RFingerB2": "right_index_02",
+     "LFingerB3": "left_index_03",
+     "LFingerC3": "left_middle_03",
+     "LFingerD3": "left_ring_03",
+     "LFingerE3": "left_pinky_03",
+     "RFingerB3": "right_index_03",
+     "RFingerC3": "right_middle_03",
+     "RFingerD3": "right_ring_03",
+     "RFingerE3": "right_pinky_03"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0416_Apireine": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0423_Tritosor": [
+   {
+    "regle": "machoire_recalee",
+    "tete": "Head_tr",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "SV_"
+   }
+  ],
+  "0423_Tritosor_f01": [
+   {
+    "regle": "machoire_recalee",
+    "tete": "Head_tr",
+    "attente": "BDSP_ba10_waitA01",
+    "prefixe": "SV_"
+   }
+  ],
+  "0460_Blizzaroi_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   },
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_b_01"
+    ]
+   }
+  ],
+  "0475_Gallame_f01": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "eff_slashing"
+    ]
+   }
+  ],
+  "0478_Momartik_f01": [
+   {
+    "regle": "couleurs_chromatiques"
+   },
+   {
+    "regle": "teinte_cristaux"
+   },
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_a_01",
+     "body_b_01"
+    ]
+   }
+  ],
+  "0498_Gruikui": [
+   {
+    "regle": "couleurs_animees_ul",
+    "source": "pm0498_00",
+    "materiaux": [
+     "Pokabu_Tail00",
+     "Pokabu_Tail01"
+    ]
+   }
+  ],
+  "0500_Roitiflam_f01": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "fire_c"
+    ],
+    "miroir": [
+     "body_c_01",
+     "body_c",
+     "fire_c"
+    ]
+   }
+  ],
+  "0505_Miradar": [
+   {
+    "regle": "os_en_pose",
+    "attente": "USUM_combat_00",
+    "prefixe": "ZA_",
+    "forcer": [
+     "TailA1",
+     "TailA2"
+    ]
+   },
+   {
+    "regle": "couleurs_animees_ul",
+    "source": "pm0505_00",
+    "materiaux": [
+     "BodyInc"
+    ]
+   }
+  ],
+  "0522_Zebibron": [
+   {
+    "regle": "couleurs_animees_ul",
+    "source": "pm0522_00",
+    "materiaux": [
+     "BodyReshiramVco"
+    ]
+   }
+  ],
+  "0523_Zeblitz": [
+   {
+    "regle": "couleurs_animees_ul",
+    "source": "pm0523_00",
+    "materiaux": [
+     "Eye",
+     "BodyInc00",
+     "BodyInc01Vco",
+     "BodyInc00Vco"
+    ]
+   }
+  ],
+  "0555_Darumacho": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0559_Baggiguane": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "za",
+    "hauteur": 52.18,
+    "os": {
+     "LFingerC": "left_ring",
+     "RFingerC": "right_ring",
+     "LFingerA": "left_index",
+     "RFingerA": "right_index"
+    },
+    "prefixe": "ZA"
+   }
+  ],
+  "0584_Sorbouboul": [
+   {
+    "regle": "matiere",
+    "materiau": "BEye",
+    "image_propre": true
+   },
+   {
+    "regle": "visage",
+    "cases": {
+     "BEye": [
+      0,
+      0
+     ],
+     "AEye": [
+      0.5,
+      0.25
+     ]
+    }
+   }
+  ],
+  "0602_Anchwatt": [
+   {
+    "regle": "couleurs_animees_ul",
+    "source": "pm0602_00",
+    "materiaux": [
+     "BodyShibishirasu_Inc",
+     "Eye",
+     "Mouth"
+    ]
+   },
+   {
+    "regle": "visage",
+    "cases": {
+     "Mouth": [
+      1,
+      0
+     ]
+    }
+   }
+  ],
+  "0608_Melancolux": [
+   {
+    "regle": "matiere",
+    "materiau": "Eye",
+    "base": [
+     0.5,
+     0.5,
+     0.5,
+     1
+    ],
+    "emission": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "sans": [
+     "melange"
+    ],
+    "mode": "BLEND"
+   },
+   {
+    "regle": "matiere",
+    "materiau": "BodyCBack",
+    "base": [
+     0.9,
+     0.8,
+     1,
+     0.55
+    ],
+    "emission": [
+     0.35,
+     0.27,
+     0.45
+    ],
+    "sans": [
+     "coque",
+     "emission_au_repos"
+    ]
+   },
+   {
+    "regle": "matiere",
+    "materiau": "BodyCFront",
+    "emission": [
+     0.25,
+     0.22,
+     0.32
+    ],
+    "sans": [
+     "emission_au_repos"
+    ]
+   }
+  ],
+  "0615_Hexagel": [
+   {
+    "regle": "calque_eteint",
+    "materiaux": [
+     "BodyBPokabuNon_calque"
+    ]
+   },
+   {
+    "regle": "matiere",
+    "materiau": "BodyBPokabuNon",
+    "base": [
+     0.05,
+     0.25,
+     0.25,
+     1
+    ],
+    "emission": [
+     0.12,
+     0.95,
+     0.8
+    ],
+    "sans": [
+     "melange"
+    ],
+    "mode": "BLEND"
+   }
+  ],
+  "0625_Scalproie": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 124.82,
+    "os": {
+     "LFingerB1": "left_index_01",
+     "RFingerB1": "right_index_01",
+     "LFingerB2": "left_index_02",
+     "RFingerB2": "right_index_02"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0646_Kyurem": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 206.46,
+    "os": {
+     "LToeA": "left_foot_index_01",
+     "RToeA": "right_foot_index_01",
+     "RToeB": "right_foot_middle_01",
+     "LToeB": "left_foot_middle_01",
+     "RToeC": "right_foot_ring_01",
+     "LToeC": "left_foot_ring_01",
+     "LFeelerA": "left_foot_index_02",
+     "LFeelerB": "left_foot_middle_02",
+     "LFeelerC": "left_foot_ring_02",
+     "RFeelerA": "right_foot_index_02",
+     "RFeelerB": "right_foot_middle_02",
+     "RFeelerC": "right_foot_ring_02"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0658_Amphinobi_f03": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0668_Nemelios": [
+   {
+    "regle": "couleurs_animees_ul",
+    "source": "pm0668_00",
+    "materiaux": [
+     "BodyBReshiram"
+    ]
+   }
+  ],
+  "0668_Nemelios_femelle": [
+   {
+    "regle": "couleurs_animees_ul",
+    "source": "pm0668_01",
+    "materiaux": [
+     "BodyReshiram"
+    ]
+   }
+  ],
+  "0689_Golgopathe_f01": [
+   {
+    "regle": "texture_en_gris",
+    "materiaux": {
+     "body_b": [
+      [
+       0.77583,
+       0.174644,
+       0.254152
+      ],
+      [
+       0.064804,
+       0.10224,
+       0.054481
+      ],
+      [
+       0.064804,
+       0.10224,
+       0.054481
+      ],
+      [
+       0.184474,
+       0.520986,
+       0.205076
+      ]
+     ]
+    }
+   }
+  ],
+  "0719_Diancie_f01": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_b",
+     "body_c",
+     "body_d_00",
+     "body_d_01",
+     "body_d_02"
+    ],
+    "miroir": [
+     "body_c_01",
+     "body_c",
+     "fire_c"
+    ]
+   }
+  ],
+  "0720_Hoopa": [
+   {
+    "regle": "os_raccroches",
+    "jeu": "za",
+    "source": "pm0774_11_00",
+    "prefixe": "ZA_",
+    "taille": 100,
+    "reference": [
+     "Head",
+     "head"
+    ],
+    "os": [
+     [
+      "FeelerB1",
+      "feeler_b_01"
+     ],
+     [
+      "FeelerB2",
+      "feeler_b_02"
+     ],
+     [
+      "FeelerC1",
+      "feeler_c_01"
+     ],
+     [
+      "FeelerC2",
+      "feeler_c_02"
+     ]
+    ]
+   },
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "za",
+    "hauteur": 40.05,
+    "os": {
+     "LFingerA2": "left_index_02",
+     "RFingerA2": "right_index_02",
+     "LFingerA1": "left_index_01",
+     "RFingerA1": "right_index_01"
+    },
+    "prefixe": "ZA"
+   }
+  ],
+  "0721_Volcanion": [
+   {
+    "regle": "manchons_droits",
+    "attente": "SWSH_ba10_waitA01",
+    "prefixe": "ZA_",
+    "os": [
+     [
+      "LForeArmSub",
+      "LHandSub"
+     ],
+     [
+      "RForeArmSub",
+      "RHandSub"
+     ],
+     [
+      "LLegSub",
+      "LFootSub"
+     ],
+     [
+      "RLegSub",
+      "RFootSub"
+     ]
+    ]
+   }
+  ],
+  "0722_Brindibou": [
+   {
+    "regle": "doigts_rapparies",
+    "jeu": "violet",
+    "hauteur": 25.82,
+    "os": {
+     "RArm": "right_wing_a_01",
+     "LArm": "left_wing_a_01",
+     "LFeelerA1": "left_wing_e_01",
+     "LFingerA": "left_wing_b",
+     "LFingerB": "left_wing_c",
+     "RFeelerA1": "right_wing_e_01",
+     "RFingerA": "right_wing_b",
+     "RFingerB": "right_wing_c"
+    },
+    "prefixe": "SV"
+   }
+  ],
+  "0724_Archeduc_f01": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "0726_Matoufeu": [
+   {
+    "regle": "lumiere_des_attaques",
+    "materiaux": [
+     "BodyC01Back",
+     "BodyC01Front",
+     "BodyC02"
+    ],
+    "pleins": [
+     "BodyC02"
+    ],
+    "voiles": [
+     "BodyC01Back"
+    ],
+    "attaques": [
+     "_attack0",
+     "_rangeattack0",
+     "ba20_",
+     "ba21_"
+    ]
+   }
+  ],
+  "0727_Felinferno": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop",
+     "SWSH_": "SWSH_loop01"
+    }
+   },
+   {
+    "regle": "lumiere_des_attaques",
+    "materiaux": [
+     "BodyC"
+    ],
+    "repos": 0.35,
+    "attaques": [
+     "_attack0",
+     "_rangeattack0",
+     "ba20_",
+     "ba21_"
+    ]
+   }
+  ],
+  "0740_Crabominable_f01": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_a_01",
+     "body_b_01"
+    ]
+   }
+  ],
+  "0774_Meteno_f07": [
+   {
+    "regle": "lueur_sans_addition",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "0774_Meteno_f08": [
+   {
+    "regle": "lueur_sans_addition",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "0774_Meteno_f09": [
+   {
+    "regle": "lueur_sans_addition",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "0774_Meteno_f10": [
+   {
+    "regle": "lueur_sans_addition",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "0774_Meteno_f11": [
+   {
+    "regle": "lueur_sans_addition",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "0774_Meteno_f12": [
+   {
+    "regle": "lueur_sans_addition",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "0774_Meteno_f13": [
+   {
+    "regle": "lueur_sans_addition",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "0794_Mouscoto": [
+   {
+    "regle": "muscles_mouscoto",
+    "calque": "BodyE_Opa",
+    "lumineux": [
+     "BodyE_Ura_Opa",
+     "BodyE_Trans"
+    ],
+    "force": 0.4
+   }
+  ],
+  "0800_Necrozma_f03": [
+   {
+    "regle": "ultra_necrozma",
+    "source": "pm0800_03",
+    "corps": [
+     "BodyAInc",
+     "BodyAIncVco"
+    ],
+    "dore": [
+     "BodyB01",
+     "BodyB02Vco"
+    ],
+    "lumiere": 0.4,
+    "eclat": 0.6
+   }
+  ],
+  "0801_Magearna_f02": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0801_Magearna_f03": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0806_Pierroteknik": [
+   {
+    "regle": "lumiere_des_attaques",
+    "materiaux": [
+     "BodyBVco"
+    ],
+    "attaques": [
+     "ba20_buturi",
+     "ba21_tokusyu"
+    ]
+   }
+  ],
+  "0818_Lezargus_gmax": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0844_Dunaconda_gmax": [
+   {
+    "regle": "defilement_inverse",
+    "materiaux": [
+     "BodyCVco"
+    ]
+   }
+  ],
+  "0864_Corayome": [
+   {
+    "regle": "voile_sans_doublure",
+    "alpha": 0.54
+   }
+  ],
+  "0868_Cremy": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop",
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0877_Morpeko_f01": [
+   {
+    "regle": "morceau_montre",
+    "morceaux": [
+     "body_a_mesh"
+    ]
+   },
+   {
+    "regle": "couche_echangee",
+    "visage": {
+     "Eye": [
+      0.0,
+      0.0
+     ],
+     "Mouth": [
+      -1.0,
+      0.5
+     ]
+    }
+   }
+  ],
+  "0890_Ethernatos": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop",
+     "SWSH_": "SWSH_loop01"
+    }
+   }
+  ],
+  "0890_Ethernatos_f01": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop",
+     "SWSH_": "SWSH_loop01"
+    }
+   },
+   {
+    "regle": "couleur_ajoutee",
+    "materiaux": [
+     "BodyBInc00",
+     "BodyBInc01",
+     "BodyBInc02"
+    ],
+    "remplace": [
+     243,
+     83,
+     83
+    ],
+    "rose": [
+     240,
+     108,
+     152
+    ],
+    "bleu": 1.08
+   },
+   {
+    "regle": "animations_du_modele_devant",
+    "prefixe": "SWSH_"
+   }
+  ],
+  "0890_Ethernatos_gmax": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SWSH_": "SWSH_loop01"
+    }
+   },
+   {
+    "regle": "couches_glissantes",
+    "source": "pm0940_81_00",
+    "materiaux": [
+     "BodyBInc00",
+     "BodyBInc01",
+     "BodyBInc02"
+    ],
+    "boucle2": "SWSH_loop02",
+    "uv0_de": "BodyA",
+    "lumieres": [
+     "BodyCInc00",
+     "BodyCInc01"
+    ],
+    "teinte": [
+     0.95,
+     1.0,
+     1.55
+    ]
+   }
+  ],
+  "0911_Flamigator": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_c_01"
+    ],
+    "miroir": [
+     "body_c_01",
+     "body_c",
+     "fire_c"
+    ]
+   }
+  ],
+  "0938_Tetampoule": [
+   {
+    "regle": "oeil_sous_la_peau"
+   }
+  ],
+  "0939_Ampibidou": [
+   {
+    "regle": "oeil_sous_la_peau"
+   }
+  ],
+  "0940_Zapetrel": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "0941_Fulgulairo": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "0954_Berasca": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop"
+    }
+   }
+  ],
+  "0955_Flotillon": [
+   {
+    "regle": "contour_noir",
+    "morceau": "eyeline"
+   }
+  ],
+  "0956_Cleopsytra": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "0963_Dofin": [
+   {
+    "regle": "paupieres_et_reflet",
+    "reflet": [
+     0.605,
+     0.27,
+     0.105,
+     0.145,
+     0.15
+    ]
+   }
+  ],
+  "0964_Superdofin": [
+   {
+    "regle": "paupieres_et_reflet",
+    "reflet": [
+     0.605,
+     0.27,
+     0.105,
+     0.145,
+     0.15
+    ]
+   }
+  ],
+  "0970_Floreclat_f01": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "ZA_": "ZA_loop01_loop"
+    }
+   }
+  ],
+  "0982_Deusolourdo": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "0982_Deusolourdo_f01": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "0990_Roue_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.0,
+    "plein": 1.6,
+    "comble": 0.45,
+    "grille": 5
+   }
+  ],
+  "0991_Hotte_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.0,
+    "plein": 1.6,
+    "comble": 0.45,
+    "grille": 5
+   }
+  ],
+  "0992_Paume_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.0,
+    "plein": 1.6,
+    "comble": 0.45,
+    "grille": 5
+   }
+  ],
+  "0993_Tetes_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.7,
+    "plein": 1.9,
+    "comble": 0.6,
+    "grille": 5,
+    "rouge_seul": true
+   }
+  ],
+  "0994_Mite_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.0,
+    "plein": 1.6,
+    "comble": 0.45,
+    "grille": 5
+   }
+  ],
+  "0995_Epine_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.7,
+    "plein": 1.9,
+    "comble": 0.6,
+    "grille": 5
+   }
+  ],
+  "0996_Frigodo": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_02"
+    ]
+   }
+  ],
+  "0997_Cryodo": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_a_01",
+     "body_a_02"
+    ]
+   }
+  ],
+  "0998_Glaivodo": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_b_01"
+    ]
+   }
+  ],
+  "0998_Glaivodo_f01": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_b_01"
+    ]
+   }
+  ],
+  "1001_Chongjian": [
+   {
+    "regle": "paupieres_entieres"
+   }
+  ],
+  "1003_Dinglu": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "1006_Garde_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.7,
+    "plein": 1.9,
+    "comble": 0.6,
+    "grille": 5
+   }
+  ],
+  "1008_Miraidon": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_terre_": "SV_terre_loop01_loop",
+     "SV_vol_": "SV_vol_loop01_loop"
+    }
+   },
+   {
+    "regle": "contour_retourne",
+    "materiaux": [
+     "body_d_01"
+    ]
+   }
+  ],
+  "1010_Vert_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.7,
+    "plein": 1.9,
+    "comble": 0.6,
+    "grille": 5
+   }
+  ],
+  "1011_Pomdramour": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "1017_Ogerpon": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_d_01"
+    ]
+   }
+  ],
+  "1017_Ogerpon_f01": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_d_02"
+    ]
+   }
+  ],
+  "1017_Ogerpon_f02": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_d_03"
+    ]
+   }
+  ],
+  "1017_Ogerpon_f03": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_d_04"
+    ]
+   }
+  ],
+  "1018_Pondralugon": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "1019_Pomdorochi": [
+   {
+    "regle": "paupieres"
+   }
+  ],
+  "1022_Roc_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.7,
+    "plein": 1.9,
+    "comble": 0.6,
+    "grille": 5
+   }
+  ],
+  "1023_Chef_de_Fer": [
+   {
+    "regle": "yeux_led",
+    "materiaux": [
+     "l_eye",
+     "r_eye"
+    ],
+    "gain": 1.7,
+    "plein": 1.9,
+    "comble": 0.6,
+    "grille": 5
+   }
+  ],
+  "1024_Terapagos": [
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_a_01"
+    ]
+   }
+  ],
+  "1024_Terapagos_f01": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop"
+    }
+   },
+   {
+    "regle": "images_repetees",
+    "materiaux": [
+     "body_b_01"
+    ]
+   }
+  ],
+  "1024_Terapagos_f02": [
+   {
+    "regle": "mouvement_permanent",
+    "boucles": {
+     "SV_": "SV_terre_loop01_loop"
+    }
+   }
+  ],
+  "0971_Toutombe": [
+   {
+    "regle": "matiere",
+    "materiau": "fire",
+    "coque": 0.2
+   }
+  ],
+  "0898_Sylveroy": [
+   {
+    "regle": "interieur_plein",
+    "dedans": "BodyBInSkin",
+    "dehors": "BodyBOutSkin",
+    "paroi": [
+     143,
+     145,
+     182
+    ],
+    "eclaire": [
+     95,
+     105,
+     140
+    ]
+   }
+  ],
+  "0898_Sylveroy_f01": [
+   {
+    "regle": "interieur_plein",
+    "dedans": "BodyBInSkin",
+    "dehors": "BodyBOutSkin",
+    "paroi": [
+     105,
+     118,
+     158
+    ],
+    "bas": [
+     85,
+     155,
+     145
+    ]
+   }
+  ],
+  "0898_Sylveroy_f02": [
+   {
+    "regle": "interieur_plein",
+    "dedans": "BodyBInSkin",
+    "dehors": "BodyBOutSkin",
+    "paroi": [
+     105,
+     118,
+     158
+    ],
+    "bas": [
+     85,
+     155,
+     145
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+numpy
+pillow
+lz4
+texture2ddecoder
+pyooz
+openpyxl
+UnityPy
+scipy

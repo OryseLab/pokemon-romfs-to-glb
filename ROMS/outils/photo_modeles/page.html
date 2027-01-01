@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>photo</title></head>
+<body style="margin:0;background:#808080">
+<!-- Page de prise de vue, ouverte par photographier.py dans un Chromium sans fenêtre.
+     three.js est copié à côté (dossier three\) : aucune connexion internet n'est nécessaire.
+     Paramètre f = chemin du .glb (servi par le petit serveur local de photographier.py).
+     Résultat : une planche de 3 vues (face et dos au repos, face pendant la 1re animation)
+     et un rapport dans window.rapport (tailles, erreurs) pour repérer les modèles cassés. -->
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './three/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const W = 400, H = 400;
+const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+r.setSize(W * 3, H); r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(0x808080);
+s.add(new THREE.AmbientLight(0xffffff, 1.6));
+const lum = new THREE.DirectionalLight(0xffffff, 1.6); lum.position.set(1, 2, 3); s.add(lum);
+const rapport = {erreurs: []};
+window.addEventListener('error', e => rapport.erreurs.push(String(e.message)));
+
+function boite(o) {
+  // boîte englobante en tenant compte du squelette (pose courante)
+  o.updateMatrixWorld(true);
+  return new THREE.Box3().setFromObject(o, true);
+}
+function valide(b) {
+  return [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z].every(Number.isFinite) && !b.isEmpty();
+}
+
+new GLTFLoader().load(q.get('f'), g => {
+  try {
+    const o = g.scene; s.add(o);
+    // morceaux cachés par défaut (convertisseurs : extras « visible: false »)
+    o.traverse(n => { if (n.userData && n.userData.visible === false) n.visible = false; });
+    // lueurs du jeu (extras « melange: additif ») : vrai mélange additif, comme
+    // dans le jeu ; ainsi l'ordre d'affichage ne cache plus ce qui est dedans
+    // (flamme dans le globe de Mélancolux)
+    o.traverse(n => { if (!n.isMesh) return;
+      (Array.isArray(n.material) ? n.material : [n.material]).forEach(mt => {
+        if (mt.userData && mt.userData.melange === 'additif') {
+          mt.blending = THREE.AdditiveBlending; mt.transparent = true; mt.depthWrite = false; mt.needsUpdate = true; }
+      }); });
+    let maillages = 0, triangles = 0;
+    o.traverse(n => { if (n.isMesh) { maillages++; const gi = n.geometry; triangles += (gi.index ? gi.index.count : gi.attributes.position.count) / 3; } });
+    rapport.maillages = maillages; rapport.triangles = Math.round(triangles);
+    rapport.animations = g.animations.length;
+
+    // pose de repos : cadrage commun aux trois vues
+    const b0 = boite(o);
+    rapport.taille_repos = valide(b0) ? +b0.getSize(new THREE.Vector3()).length().toFixed(4) : null;
+    let c = valide(b0) ? b0.getCenter(new THREE.Vector3()) : new THREE.Vector3();
+    const z = rapport.taille_repos || 1;
+    const cam = new THREE.PerspectiveCamera(35, 1, z * 0.01, z * 20);
+    r.setScissorTest(true);
+    const vue = (i, v) => {
+      cam.position.set(c.x + v[0] * z * 1.6, c.y + v[1] * z * 1.6, c.z + v[2] * z * 1.6);
+      cam.lookAt(c);
+      r.setViewport(i * W, 0, W, H); r.setScissor(i * W, 0, W, H); r.render(s, cam);
+    };
+    vue(0, [0, 0.15, 1]);       // face
+    vue(1, [0.9, 0.15, -0.6]);  // dos, de trois quarts
+
+    // 3e vue : la 1re animation (l'attente pour nos convertisseurs), à 0,5 s
+    if (g.animations.length) {
+      const clip = g.animations[0];
+      rapport.animation_vue = clip.name;
+      const mx = new THREE.AnimationMixer(o);
+      mx.clipAction(clip).play(); mx.setTime(Math.min(0.5, clip.duration || 0.5));
+      const b1 = boite(o);
+      rapport.taille_anim = valide(b1) ? +b1.getSize(new THREE.Vector3()).length().toFixed(4) : null;
+      // même distance qu'au repos (vues comparables), centrée sur la pose animée
+      if (valide(b1) && rapport.taille_anim < 3 * z) b1.getCenter(c);
+    }
+    vue(2, [0, 0.15, 1]);
+  } catch (e) { rapport.erreurs.push('rendu : ' + e); }
+  window.rapport = rapport; window.fini = 1;
+}, undefined, e => { rapport.erreurs.push('chargement : ' + (e && e.message ? e.message : e)); window.rapport = rapport; window.fini = 1; });
+</script></body></html>

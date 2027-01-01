@@ -1,0 +1,604 @@
+================================================================================
+RECETTE : FABRIQUER SA PROPRE BIBLIOTHÈQUE DE POKÉMON EN 3D
+Version du 29/12/2026
+================================================================================
+
+Pour qui : une personne ou une IA qui veut refaire la même bibliothèque.
+Une IA doit lire ce fichier en entier avant de toucher au code.
+
+Résultat : un fichier .glb par Pokémon et par forme, qui contient
+  - le plus beau maillage disponible (polygones et textures d'un jeu) ;
+  - les animations d'un ou plusieurs autres jeux, traduites sur son squelette ;
+  - la version normale ET la version chromatique ;
+  - les consignes des effets qu'un .glb ne sait pas jouer seul (flammes, gaz...).
+
+Ce que la recette ne contient pas : aucun modèle, aucune texture, aucun son,
+aucune archive de jeu. Chacun part de SES PROPRES jeux (partie 11).
+
+SOMMAIRE
+   1. Ce qu'il faut
+   2. Refaire la bibliothèque sans programmer
+   3. Les formats, jeu par jeu
+   4. Règles communes pour écrire le .glb
+   5. Couleurs, matériaux, chromatique
+   6. Flammes, gaz, fumées, auras
+   7. Ce que la visionneuse doit faire
+   8. Transférer les animations d'un jeu à l'autre
+   9. Contrôler le résultat
+  10. Pièges et limites connues
+  11. Partager, et à qui l'on doit quoi
+  12. Carte des fichiers : quel .bat lance quoi, à quoi sert chaque .py
+
+
+================================================================================
+1. CE QU'IL FAUT
+================================================================================
+
+- Windows et Python 3.8 ou plus récent. Les .bat installent les bibliothèques :
+  numpy, pillow, lz4, texture2ddecoder, pyooz, openpyxl, UnityPy.
+  (Les .py marchent aussi sous Linux ; seuls les .bat sont propres à Windows.)
+- Le contenu (« romfs ») de ses propres jeux, rangé ainsi. Un jeu absent est
+  simplement sauté, mais les Pokémon qui en dépendent changeront de source :
+
+    ROMS\romfs-SP\Data\StreamingAssets\...       Diamant Étincelant / Perle Scintillante
+    ROMS\romfs-epee\bin\archive\pokemon\...      Épée / Bouclier
+    ROMS\romfs-violet\arc\data.trpfd et .trpfs   Écarlate / Violet
+    ROMS\romfs-ZA\arc\data.trpfd et .trpfs       Légendes Z-A
+    ROMS\romfs-LPA\bin\archive\pokemon\...       Légendes Arceus
+    ROMS\romfs-UL\<n° de titre>\a\0\9\4          Ultra-Soleil / Ultra-Lune (3DS)
+    ROMS\romfs-SA\<n° de titre>\a\0\0\8          Saphir Alpha (Pikachu Cosplayeur)
+
+- Le plan : ROMS\biblio-animation\plan_bibliotheque_chimere.xlsx. Une ligne par
+  Pokémon ; les colonnes « Polygones (maillage) » et « Animations » disent quel
+  jeu fournit quoi. Il se modifie dans Excel et il est relu à chaque lancement.
+
+
+================================================================================
+2. REFAIRE LA BIBLIOTHÈQUE SANS PROGRAMMER
+================================================================================
+
+Tout faire : LANCER.bat tout
+Un seul Pokémon pour essayer : LANCER.bat tout 146
+
+Ou étape par étape, dans cet ordre :
+  1. LANCER.bat epee        -> image\modeles_3d\epee
+  2. LANCER.bat violet, puis za, puis arceus   -> image\modeles_3d\violet, za, lpa
+  3. LANCER.bat ultra, puis saphir   -> image\modeles_3d\ul, rosa
+  4. LANCER.bat perle        -> image\modeles_3d\bdsp
+  5. LANCER.bat chimeres     -> image\modeles_3d\final\chimere (corrections comprises)
+
+Les étapes 1 à 4 écrivent, pour chaque modèle de chaque jeu, <nom>.glb (normal)
+et <nom>_rare.glb (chromatique). L'étape 5 assemble la bibliothèque :
+NNNN_Nom.glb, NNNN_Nom_fXX.glb pour les formes, et index.json.
+Relancer ne refait que ce qui a changé. LANCER.bat chimeres 25 658 ne refait
+que ces numéros du Pokédex.
+
+Pour voir le résultat : LANCER.bat voir (ou ouvrir visionneuse/index.html et y déposer un .glb).
+Dans une visionneuse ordinaire, la forme, les textures et les mouvements sont
+là, mais les flammes sont figées et Fantominus est une boule lisse : c'est
+normal, voir la partie 7.
+
+RÈGLE D'OR : ne jamais retoucher un .glb à la main. Un défaut se corrige dans le
+convertisseur, puis on relance. Sinon la correction disparaît à la conversion
+suivante, et personne d'autre ne peut la refaire.
+
+
+================================================================================
+3. LES FORMATS, JEU PAR JEU
+================================================================================
+
+Tous les fichiers cités sont dans ROMS\outils\convertisseur_switch\.
+
+ÉPÉE / BOUCLIER            convertir_gfpak.py
+  .gfpak   archive (LZ4 ou Oodle), les fichiers n'ont qu'une empreinte (gfpak.py)
+  .gfbmdl  maillage, squelette, matériaux : FlatBuffers (gfbmdl.py)
+  .gfbanm  animations : os, visibilité, réglages de matériaux (gfbanm.py)
+  .bntx    textures : ranger les blocs « block linear », puis BCn (bntx.py)
+  L'archive contient deux modèles : le second porte les réglages chromatiques.
+
+DIAMANT / PERLE            convertir_bdsp.py
+  Paquets Unity lus par UnityPy. Mêmes matériaux qu'Épée, noms précédés de « _ ».
+    common/pmNNNN_FF       maillages, textures communes, animations
+    common/pmNNNN_FF_VV    textures (00 normal, 01 chromatique)
+    battle/pmNNNN_FF_VV    le Pokémon monté : squelette, matériaux, loop01
+  Unity compte en main gauche : inverser X (positions, normales, rotations) et
+  l'ordre des sommets de chaque triangle.
+  Clip Unity = trois blocs dans l'ordre streamed (cubiques), dense, constant. L'os
+  d'une courbe est donné par le CRC32 de son chemin. Angles d'Euler : q = Qz.Qy.Qx.
+  Seule la première forme d'une espèce a des animations : les autres reprennent
+  celles de la forme au même squelette.
+
+ÉCARLATE / VIOLET, LÉGENDES Z-A, LÉGENDES ARCEUS       convertir_trinity.py
+  data.trpfd (index) + data.trpfs (paquets .trpak, Oodle, module « ooz »).
+  Légendes Arceus : mêmes fichiers, emballés dans des .gfpak (lpa.py).
+  .trmdl liste, .trskl squelette, .trmsh + .trmbf maillages, .trmtr matériaux,
+  .tranm animations, .tracm visibilité et décalages de texture (yeux).
+  Les bits de visibilité se rangent par OCTETS, bit faible en premier.
+  Le n° de dossier n'est pas toujours celui du Pokédex : passer par le catalogue
+  du jeu, et par la table de la 9G à partir du n° 917.
+
+ULTRA-SOLEIL / ULTRA-LUNE  convertir_ul.py
+  Archive GARC a/0/9/4 (garc.py, LZ11). Fichier 0 = table ; puis 9 fichiers par
+  modèle : modèle, textures, textures chromatiques, textures en plus, 4 paquets
+  d'animations, fiche. Format GFL2 : les maillages sont des commandes du GPU
+  PICA200 (gfl2.py). Les 6 étapes de mélange (« TexEnv ») sont calculées une fois
+  pour toutes dans une image (texenv.py).
+
+SAPHIR ALPHA               convertir_rosa.py
+  GARC a/0/0/8, format BCH (bch.py). Seulement Pikachu Cosplayeur.
+
+NOMS DES ANIMATIONS
+  Les jeux Switch ne gardent pas les noms, seulement leur empreinte FNV-1a 64 bits.
+  On essaie des noms plausibles et on garde ceux dont l'empreinte tombe juste
+  (retrouver_noms_animations.py ; listes noms_animations.txt et
+  codes_animations_trinity.txt).
+
+
+================================================================================
+4. RÈGLES COMMUNES POUR ÉCRIRE LE .GLB
+================================================================================
+
+  (vers_glb.py pour Épée, Diamant/Perle et 3DS ; vers_glb_trinity.py pour le reste)
+
+1. Géométrie : jamais modifiée, simplifiée ni déplacée.
+2. Textures : PNG sans perte. Garder la répétition MIROIR du jeu
+   (MIRRORED_REPEAT) : une demi-bouche ou un seul œil est retourné par ce moyen.
+3. V : le jeu compte depuis le bas, le glTF depuis le haut. Appliquer d'abord
+   l'échelle et le décalage du matériau, puis v = 1 - v.
+4. Deux jeux d'UV : respecter celui que le matériau demande pour CHAQUE texture
+   (ColorMapUvIndex, ColorMask0UvIndex, ColorMask1UvIndex). Ne jamais supposer 0.
+5. Échelle du parent (« SSC ») : certains os n'héritent pas de l'échelle de leur
+   parent. Le glTF ne le sait pas : intercaler un nœud « NOM_ssc » qui porte la
+   position de l'os et l'échelle INVERSE du parent. Sinon Pikachu est écrasé.
+6. Morceaux qui apparaissent et disparaissent : le glTF n'anime pas la visibilité.
+   Donner au morceau une cible de déformation (morph target) qui le ramasse en un
+   point ; poids >= 0,5 = caché. La piste « weights » est en marches (STEP).
+7. Yeux et bouches : planches de cases. Le décalage (du, dv) au fil du temps est
+   rangé dans extras.expressions de l'animation, par rapport à la pose de repos.
+8. Tangentes du jeu écrites quand elles servent (relief, option --avec-relief).
+9. Tout ce que le glTF ne sait pas dire va dans « extras » (liste en partie 7),
+   avec les textures d'origine (extras.textures_jeu, rôle + index de texture).
+
+
+================================================================================
+5. COULEURS, MATÉRIAUX, CHROMATIQUE
+================================================================================
+
+COULEURS LINÉAIRES OU sRGB
+  Épée range les couleurs de matériau en linéaire. Diamant/Perle les range en sRGB :
+  les convertir avant tout calcul (Dracaufeu : 0,196 chez l'un = 0,032 chez
+  l'autre). Oublier ce point donne des flammes délavées.
+  Un mélange se calcule en linéaire ; l'image écrite est en sRGB.
+
+CALQUES DE VIOLET ET Z-A (couleur_base dans vers_glb_trinity.py)
+  Une texture BaseColorMap + un masque LayerMaskMap à 4 canaux :
+      c = blanc
+      pour k = 1..4 :  w = canal_k x LayerMaskScale_k
+                       c = c x (1 - w) + BaseColorLayer_k x w
+      couleur = BaseColorMap x c
+  Le reflet blanc de l'œil est le calque 5 (EmissionColorLayer5) : masque =
+  canal 4 dans Violet, texture HighlightMaskMap dans Z-A. Sans lui, yeux éteints.
+  Texture à un seul canal (« _msk ») : la lire en gris, pas en rouge.
+
+CALQUES D'ÉPÉE
+  LayerCalcMulti : le dessin est MULTIPLIÉ par la couleur du calque. Il ne faut
+  jamais le poser en couche opaque sous l'œil (bande rose sur Charmilly).
+
+  2e couche (LyCol0Tex), règles relevées sur les modèles :
+    SwitchPriority            la base passe DEVANT la couche (paupière sur l'iris)
+    EmissionMaskUse           couleur = mélange(base, couche, masque x EmissionMaskVal) :
+                              la lumière REMPLACE la base, elle ne s'y ajoute pas
+                              (sauf BlendMode 5 : vraie addition)
+    couche opaque sans lumière  la couche EST la couleur (Dunaconda Gigamax, Marshadow)
+    Layer1UvIdx = 1           couche lue sur le 2e jeu de coordonnées
+    pistes Layer1UV           la lumière glisse seule (« Matériau#lumiere »)
+
+  Pistes de matière d'Épée (.gfbanm) : 4 formats. 1 = valeur fixe, 2 = une par image,
+  3 = images sur 16 bits, 4 = images sur 8 bits (animations de moins de 256 images).
+  Oublier le format 4 fait perdre clignements, bouches et lueurs dans 840 modèles.
+  Layer1OverLerpValue animé : passage d'une texture à l'autre (étoiles en points ->
+  étoiles filantes de Solgaleo et Lunala) ; ConstantAlpha : apparition du 3e œil.
+
+  ConstantAlpha = opacité d'un calque additif : s'il change d'une animation à l'autre, le calque
+  n'est visible que pendant certaines attaques (Yveltal, Victini, Kyurem Blanc).
+  Layer1UVTranslate se compte AVANT la répétition : u' = (u + décalage) x échelle + base.
+  Violet, EnableFresnelEmission : la lueur ne brille qu'au bord (carapace de Terapagos).
+
+  Lustres Téracristal (Violet) : où et à quelle taille les poser est dans world/data/gem/gem_array.bin
+  (clé numéro_sexe_forme, 19 types). Lustre Stellaire : effet ej_99, pas ej_transform_end99.
+  Position de chaque pièce : octets 2184 à 2192 de l'émetteur. Exception de Terapagos : ej_99_trtl.
+  Z-A, Méga-Rayquaza : « OpacityMap » + BaseColorLayer5 + UVScaleOffset5 = masque de COULEUR (UV1), pas
+  d'opacité ; la découpe est l'alpha de la couleur de base. Défilements : UVScaleOffset(5) de loop01
+  (.tracm) ; ignorer les retours à zéro de la boucle en comptant les tours.
+  Épée, décalages de texture : U = échelle x (u + ColorUVTranslateU), V = échelle x (v - ColorUVTranslateV).
+  Depuis la v43, TOUTES les matières d'Épée suivent cette formule (elle était réservée à Cosmovum,
+  Solgaleo et Lunala). Z-A et Violet lisent aussi la texture à « V - décalage » : dans le glTF le
+  décalage V s'AJOUTE (flammes de Méga-Rayquaza de l'avant vers l'arrière).
+- REGARDS D'ÉPÉE : une planche par Pokémon, 2 colonnes x 4 rangées. Colonne 1 : ouvert, mi-clos,
+  fermé, blessé ; colonne 2 : fâché, content, triste ou agacé, et une case ROUGE jamais demandée par le
+  jeu. L'animation change la case (ColorUVTranslateU -0,5 = colonne 2 ; V 0,25 / 0,5 / 0,75 = rangée).
+  Contrôle : si la case rouge apparaît, ou si l'œil gauche et l'œil droit ne montrent pas la même
+  case, le décalage est mal lu.
+- MONORPALE : les noms d'os trompent (FeelerA1 = fourreau = feeler_a ; FeelerB1 = épée = feeler_c_01). Trop
+  peu nombreux pour la règle automatique des os renommés : LIENS_IMPOSES dans transfert_animations.py.
+- ZYGARDE (Z-A) : le jeu lit la texture à « UV - décalage » (U et V). eff_body_c : une case par hexagone,
+  la colonne dit combien sont allumés (0 = aucun, -0,25 = un cinquième, -0,875 = tous) et loop01 fait
+  défiler V en continu : ils s'allument à tour de rôle. eff_body_d et eff_eye : l'alpha de BaseColor
+  (.tracm) est l'opacité ; le dessin des alvéoles est l'alpha de l'image de couleur.
+  « OpacityMap1 » + BaseColorLayer5 sur les mêmes UV = 6e calque de couleur (blanc de la bouche du
+  100 %) : liste « sixieme_calque » dans annotations_affichage.json.
+- LAVE DE PRIMO-GROUDON : même règle, le décalage V s'ajoute dans le glTF (elle descend).
+- XERNEAS : un modèle, deux états. Les bois montrés disent l'état (horn_a = calme, horninc_a/b =
+  déchaîné, les deux = passage, loop01_start / loop01_end). Taches du dos : alpha de la couleur
+  d'eff_body (Z-A) ou ConstantAlpha de BodyD (Épée). Assemblé par deux_etats().
+  Les 18 autres : effets ej_NN / ej_crownNN / ej_coreNN, pas ej_transform_endNN (flash teinté).
+  Le numéro des fiches est l'INTERNE du jeu : égal au national jusqu'à 916, différent ensuite
+  (poke_resource_table.trpmcatalog fait le lien). Rotation dans l'ordre YXZ. L'os est celui de Violet :
+  si le modèle vient d'un autre jeu, transposer sur son squelette (placer_lustres.py).
+  Taille d'un modèle à l'autre : la mesurer sur les distances entre os communs, pas sur la hauteur du
+  maillage (faussée par les morceaux cachés : Triopikeur, Chartor, Zarude).
+  Doduo et Diamat : la fiche dit os waist (le corps) ; posés ici sur la tête gauche, par choix
+  (tableau TETE_VOULUE de placer_lustres.py ; le vider pour revenir à la fiche).
+
+YEUX DE VIOLET
+  « NormalMap1 » est le bombé de la pupille : le reflet blanc se calcule avec lui.
+  Le canal 4 du masque est un 4e calque de couleur, pas un reflet.
+  Diamant/Perle, 3DS : ne jamais prendre l'unité du relief (« Nor ») pour la couleur,
+  et ne jamais jouer en continu l'animation sans os qui passe toutes les cases d'yeux.
+
+LUMIÈRE À TRAVERS LES AILES (3DS, texenv.py)
+  Les ailes, feuilles et glaces de la 3DS ajoutent une couleur claire EN PROPORTION
+  D'UNE LUMIÈRE (shaders « kurumiru », « rediba », « pururill », « baivanilla »).
+  En cuisant la texture sans lumière, cet ajout vaut 0, sauf la part qui vient d'une
+  texture de reflet (glace). L'ajouter en entier voile tout de blanc : Maskadra,
+  Prismillon, Aéromite, Arakdo, Florizarre...
+
+MASQUES
+  - Masque de lumière d'Épée et de Diamant/Perle (EmissionMaskTex) : le lire avec
+    l'échelle d'UV de la COULEUR (ColorUVScale), sinon les lueurs tombent à côté
+    (gants de Mackogneur Gigamax).
+  - Œil de Paras et d'Aéromite (« ...ParasMask », mapping 2) : masque projeté selon la
+    VUE. alpha = masque(normale_vue.x, -normale_vue.y) x 0,5 + 0,5. Le .glb porte une
+    valeur par sommet pour une vue de face ; la page fait le vrai calcul
+    (oeilProjete3D).
+  - Texture en miroir (Violet, Z-A) : ne ramener les UV que d'un nombre PAIR de cases,
+    sinon l'image est retournée (aile gauche de Méga-Roucarnage).
+  - Un morceau sans poids dans un modèle animé fait refuser TOUT le fichier par
+    three.js : l'attacher à son os (Ectoplasma Gigamax, boîte « Yuka »).
+
+LUEURS ADDITIVES
+  Le glTF n'additionne pas : opacité = luminosité, couleur ramenée à sa teinte.
+
+CHROMATIQUE
+  - Textures « _rare » du modèle.
+  - Couleurs de flamme : le jeu en range DEUX par matériau. BaseColor0 / LayerColor0
+    = normal, BaseColor1 / LayerColor1 = chromatique (ColorLerpValue = 1).
+    Diamant/Perle : matériaux « ..._rare » des paquets _01.
+  - fusion_shiny.py réunit <nom>.glb et <nom>_rare.glb avec l'extension officielle
+    KHR_materials_variants (« normal », « shiny »). Comparer les images ET les
+    couleurs : sinon Sulfura de Galar chromatique garde ses flammes roses.
+
+
+================================================================================
+6. FLAMMES, GAZ, FUMÉES, AURAS
+================================================================================
+
+FLAMMES D'ÉPÉE ET DE DIAMANT/PERLE (FireCore + FireMask)
+  Couleur, à chaque image et pour chaque pixel :
+      v = (bruit0 + bruit1) x (1 - L) + L        L = LerpTex, le dégradé
+      couleur = mélange(BaseColor, LayerColor, v)
+  bruit0 = Blend0Tex, bruit1 = Blend1Tex, chacun avec son échelle d'UV.
+  Le maillage FireMask n'est jamais dessiné : il donne la SILHOUETTE.
+      MaskCalcMode 0 : on ajoute Mask0 et Mask1 (étincelles qui se détachent)
+      MaskCalcMode 1 : on les multiplie (bord découpé)
+  On fabrique donc des « mèches » : le masque, coloré par la flamme qu'il montre.
+
+  MOUVEMENT : ne rien inventer, il est dans les animations du jeu :
+      Mask0/1UVTranslateU/V, Blend0/1UVTranslateU/V (fumées : TransU)
+      Diamant/Perle : os « CusAnimMat_* » du clip loop01 (signe de U inversé)
+  On range [u, v, durée] : durée 0 = défilement continu, en tours par seconde ;
+  sinon planche d'images, un pas toutes les « durée » secondes (les 8 silhouettes
+  des ailes de Sulfura).
+  SENS : le jeu lit la texture en « uv - décalage ». Ne jamais fixer un sens commun :
+  les UV de Sulfura de Galar sont tournés, elle défile à l'envers des autres.
+
+FLAMMES DE LA 3DS (pochoir.py)
+  Un cœur invisible marque le pochoir, une enveloppe plus grande n'est dessinée que
+  là. On donne au cœur l'apparence de l'enveloppe et on retire l'enveloppe.
+
+FLAMMES DE VIOLET, Z-A, ARCEUS
+  Une texture de déformation (DisplacementMap) défile et décale l'image.
+  Sa vitesse est encore réglée à l'œil (partie 10).
+
+GAZ ET FUMÉES (Fantominus, Smogogo, Chartor : SmokeCore + SmokeMask)
+  SmokeCore est une coque entière. Le jeu ne la montre QU'À TRAVERS SmokeMask :
+  un volume autour du corps, plus des bouffées. Exporter la coque seule donne une
+  boule lisse : c'est l'erreur habituelle.
+  Une bouffée est un minuscule panneau d'1 cm, agrandi FACE À LA CAMÉRA. L'écart de
+  chaque coin est caché dans la COULEUR DU SOMMET :
+      écart = (2 x (R, V) - 1) x B x 100 cm       (Diamant/Perle : 1 m)
+  Son image est une planche de 8 cases (piste TransU).
+  Dans le .glb : TEXCOORD_0 = image du masque, TEXCOORD_1 = écart du coin,
+  extras.gaz_masque = nom du SmokeCore découpé. La coque est tournée vers
+  l'intérieur : seul son fond se voit, le visage reste devant.
+
+VOLUTES INTERMITTENTES (Smogo, Smogogo)
+  Une boucle permanente « loop01 » (13,3 s) joue PAR-DESSUS toutes les animations :
+  l'échelle de certains os passe de 0,05 à 1,3. Rangée dans extras.boucle_volutes.
+  Ne pas la jouer si l'animation en cours montre déjà ses volutes.
+  Smogo a ses textures de fumée dans son paquet, mais non branchées : reprendre le
+  branchement de Smogogo.
+
+AURA DE MOTISMA
+  Coque retournée autour du corps, de couleur BaseColor0 (normal) ou BaseColor1
+  (chromatique).
+
+
+================================================================================
+7. CE QUE LA VISIONNEUSE DOIT FAIRE
+================================================================================
+
+Ces effets dépendent du temps ou de la caméra : ils NE SONT PAS dans l'image du
+.glb. Le .glb contient les consignes, la visionneuse les joue. Code complet et
+commenté dans visionneuse/effets.js (three.js 0.170), à copier dans son projet.
+
+  Consigne (extras)                       À faire                     Fonction
+  matériau.flamme + feu + textures_jeu    recalculer la flamme        flammes3D
+  matériau.meches                         idem, avec Mask0 / Mask1    flammes3D
+  matériau.gaz_masque                     pochoir (stencil)           gaz3D
+  fichier.boucle_volutes                  boucle par-dessus           volutes3D
+  matériau.effet = « ondulation »         gonfler la surface (hauteur) ondulations3D
+  lumiere_melange, couche_multipliee      2e couche d'Épée            couches3D
+  interieur_visible.alpha_fresnel         verre (Têtes-de-Fer)        verreFresnel3D
+  animation.melange_calques               étoiles filantes            couches3D
+  opacite_au_repos, animation.opacites    calques d'attaque (Yveltal) opaciteCalque3D
+  coulee                                  lave de Primo-Groudon       coulees3D
+  bruit_montant                           brume (Méga-Ectoplasma)     brume3D
+  fichier.visage_au_repos                 case d'yeux de l'attente    pistesTextures3D
+  animation.expressions, lumieres         yeux, bouche, lumières      textures3D
+  fichier.textures_animees_permanentes    motifs qui défilent         textures3D
+  poids de morph target >= 0,5            ne pas dessiner             visibilite3D
+
+Dans three.js, V va vers le bas de l'image : un décalage [u, v] du jeu s'ajoute
+sous la forme (-u, +v).
+
+Gaz, pas à pas :
+  1. dessiner SmokeMask sans couleur ni profondeur ; il écrit un bit du pochoir ;
+     chaque coin est déplacé de TEXCOORD_1 dans le plan de l'écran ;
+  2. dessiner SmokeCore seulement là où ce bit est présent ;
+  3. le moteur doit être créé avec « stencil: true », et le pochoir vidé à
+     chaque image. Un bit différent par nuage.
+
+Modèle tout blanc et gris : les textures n'ont pas été lues. three.js passe par des
+adresses « blob: », bloquées par certains aperçus, navigateurs ou extensions. Décoder
+les images directement depuis le .glb (imagesDirectes dans visionneuse/index.html).
+
+Yeux et bouches : changer de case d'un coup, sans glisser d'une case à l'autre, et
+revenir au repos au début de chaque animation.
+
+Tous les effets, avec leurs formules : SHADERS.md. Code : visionneuse/effets.js.
+
+
+================================================================================
+8. TRANSFÉRER LES ANIMATIONS D'UN JEU À L'AUTRE
+================================================================================
+
+  (transfert_animations.py, lancé par assembler_chimere.py)
+
+CHOIX DES SOURCES
+  Maillage   : Diamant/Perle, sinon Épée, sinon Ultra-Lune, sinon Z-A, sinon Violet.
+  Animations : Z-A, sinon Violet, sinon Arceus, sinon celles du maillage.
+  Réserve    : du n° 1 au n° 493, on ajoute aussi celles de Diamant/Perle ou d'Épée.
+  Les Méga-Évolutions propres à Z-A gardent leur squelette et leurs animations.
+  Toutes les animations sont gardées, nommées JEU_nom : ZA_, SV_, LPA_, SWSH_,
+  BDSP_, USUM_, ORAS_.
+  Ordre : defaultwait01_loop d'abord, puis les noms sans code, puis les codes de Z-A.
+
+ÉTAPE 1 - RELIER LES OS
+  a) Par le nom, ramené à une écriture commune (« LFeelerA » -> left_feeler_a).
+  b) Vérifier la POSITION : c'est le point que tout le monde rate. D'un jeu à
+     l'autre, Game Freak a décalé les lettres des os annexes : FeelerB de
+     Diamant/Perle est à la place de feeler_e de Violet. Le nom existe des deux
+     côtés, mais ce n'est pas le même os : la peau s'étire, la fumée part de travers.
+  c) Les os restants : au plus proche, squelettes ramenés à la même taille, jamais un
+     os gauche avec un os droit.
+
+  Détail de b), fonction _os_renommes :
+
+     positions = positions au repos, dans le monde, des os de peau de la cible et de
+                 leurs parents, et des os de la source
+     rapport   = parmi 1, 100, 0,01 et la médiane des rapports : celui qui superpose
+                 le plus d'os (la médiane seule se trompe quand les noms sont décalés)
+     D         = distances cible-source, divisées par la taille du modèle
+
+     SI moins de 60 % des os de peau de la cible ont un os source à moins de 0,3 % :
+         ne rien changer (les squelettes sont vraiment différents)
+
+     sûrs   = os dont l'os source de même nom est à moins de 2 %   -> gardés
+     libres = os source que les sûrs n'ont pas pris
+     POUR les paires (os non sûr, os libre) à moins de 0,3 %, triées par :
+             1. distance, arrondie au millième
+             2. descendance : porte-t-il des os aux mêmes endroits ?
+             3. même numéro final (_01 avec _01, _02 avec _02)
+             4. ressemblance des noms
+         relier, puis retirer les deux os des listes
+     SI moins de 3 de ces os portaient un nom trompeur : ne rien changer (hasard)
+
+     Le critère 2 est indispensable : plusieurs os peuvent être superposés au même
+     point (trois à la taille de Dimoclès). Seul ce qu'ils portent les distingue.
+
+  d) Chaînes d'os (queues, rubans, crinières) : les relier par la racine et la pointe,
+     puis répartir le mouvement le long de la chaîne, même si le nombre d'os diffère
+     (Feunard, Suicune, Ho-Oh) : chaines et relier_chaines dans transfert_exact.py.
+  e) Mâchoires et langues : partir de la bouche fermée de CHAQUE jeu. Sinon la bouche
+     baille ou les crocs passent devant la lèvre (Tyranocif, Dracaufeu, Cradopaud).
+  f) Pieds, mains, doigts : alignés sur la peau du jeu source au repos.
+
+ÉTAPE 2 - TRADUIRE LES MOUVEMENTS, piste par piste, sans rééchantillonner
+     rotation = repos_cible x inverse(repos_source) x rotation_source
+     position = repos_cible + Q x (position_source - repos_source) x rapport
+                Q = inverse(orientation du parent cible) x orientation du parent source
+                (sans Q, le couvercle de Polthégeist flotte)
+     échelle  = repos_cible x échelle_source / repos_source
+  Si la source a des nœuds « _ssc » et pas la cible, reporter leur facteur sur l'os
+  cible (sinon la tête de Pikachu s'écrase).
+  Pikachu (n° 25) : poses de repos trop différentes, rotations traduites dans le
+  repère du monde (transfert_animations_monde.py).
+
+  Ce calcul suppose des poses de repos voisines. Sinon, la peau se déforme.
+  Le programme mesure donc le résultat contre le jeu et choisit (transfert_exact.py) :
+     PEAU     : chaque os suit la peau du jeu source.
+                M_cible(t) = M_source(t) x inverse(M_source_repos) x M_cible_repos
+                Exact quand les deux modèles se superposent au repos.
+     RÉALIGNÉ : modèles resculptés (Tortank, Mackogneur, Dracaufeu). On tourne
+                d'abord les membres de la cible dans la pose de repos de la source,
+                en gardant les longueurs d'os de la cible.
+     LOCAL    : l'ancien calcul ci-dessus, gardé s'il est aussi bon.
+  L'écart (peau contre peau, en millièmes de la taille) est écrit dans
+  extras.transfert_animations (calcul, ecarts_mesures).
+  Diamant/Perle met la taille du Pokémon dans l'échelle de l'os Origin : en tenir
+  compte, sinon le corps flotte et tourne autour du mauvais point.
+
+ÉTAPE 3 - VISIBILITÉ
+  Relier les morceaux par leur nom simplifié (left_openwing_mesh = LOpenWingSkin).
+  Sinon les ailes ouvertes de Cornèbre restent visibles au sol.
+  Attention au préfixe : pm0753_00_ (Épée, UL) ou pm0753_00_00_ (les autres).
+  Noms différents : relier par la place occupée au repos (4 % de la taille).
+
+  Les animations d'un autre jeu ne disent rien des lueurs du jeu du maillage : leur
+  donner l'état de combat ou de calme (etats_du_jeu dans assembler_chimere.py :
+  bois de Xerneas, Marshadow énervé ; flammes_poignets : Braségali).
+
+Chaque .glb note d'où il vient : extras.chimere (jeux et fichiers),
+extras.transfert_animations (os retrouvés, os_renommes, apparies_par_position).
+
+
+================================================================================
+9. CONTRÔLER LE RÉSULTAT
+================================================================================
+
+« Aucune erreur affichée » ne prouve rien. Pour chaque correction :
+
+  1. Comparer au jeu d'origine :
+       python verifier_transfert.py CHIMERE.glb SOURCE.glb
+     (les deux fichiers à comparer sont écrits dans extras.chimere).
+  2. Regarder le modèle : de face, en mouvement, à plusieurs instants, en normal et
+     en chromatique. Comparer les couleurs à une image officielle.
+  3. Mesurer AVANT et APRÈS sur toutes les espèces touchées, pas seulement celle qui
+     posait problème. Une règle générale qui en répare 130 peut en casser une.
+  4. Ne garder une règle que si aucune espèce ne se dégrade.
+
+Exemple réel, correction des os renommés (écart à l'original, en millièmes) :
+     Mélancolux 44,7 -> 0,2      Exagide 2,4 -> 0,0       Gorythmic 32,2 -> 2,5
+     Pyrobut 44,1 -> 6,0         Smogogo de Galar 25,4 -> 6,4
+     Dimoclès 18,1 -> 31,9 (pire !) -> 2,7 après ajout du critère de descendance.
+
+
+================================================================================
+10. PIÈGES ET LIMITES CONNUES
+================================================================================
+
+Pièges
+  - Un nom d'os identique ne veut pas dire le même os (partie 8).
+  - Une chimère est refaite quand sa « recette » change : ses fichiers sources, ses règles,
+    ou VERSION dans assembler_chimere.py.
+  - Lancer un modèle par cœur du processeur peut épuiser la mémoire (memoire.py).
+  - Diamant/Perle : paquet _01 = femelle, pas une forme ; _11, _12... = formes.
+  - Méga-Nigirigon : les trois Nigirigon sont posés par le jeu, pas par le modèle
+    (POSES_FORMES).
+
+Limites
+  - Flammes de Violet, Z-A et Arceus : vitesse réglée à l'œil, pas lue dans le jeu.
+  - Épée : certaines expressions (yeux, bouche) semblent lues avec le mauvais signe ;
+    non corrigé.
+  - Quelques modèles ont été redessinés d'un jeu à l'autre : la chimère suit bien le
+    mouvement, mais ne peut pas se superposer à l'original.
+  - Le nuage Dynamax et le Téracristal ne sont pas dans les .glb : la visionneuse les ajoute.
+
+
+================================================================================
+11. PARTAGER, ET À QUI L'ON DOIT QUOI
+================================================================================
+
+À partager : cette recette, les .py, les .bat, le plan Excel, la visionneuse et
+verifier_transfert.py. Ils ne contiennent aucune donnée de jeu.
+
+À ne pas partager : romfs, archives, .glb, textures, sons. Ils appartiennent à
+Nintendo, Creatures, GAME FREAK et The Pokémon Company, même convertis ou assemblés.
+Chacun fabrique sa bibliothèque à partir des jeux qu'il possède. Les règles sur la
+copie de ses propres jeux changent d'un pays à l'autre : à vérifier chez soi.
+
+Merci à SPICA, Switch Toolbox et PokeDocs, qui ont documenté ces formats. L'outil n'a besoin
+d'aucun d'eux. Bibliothèques : UnityPy, texture2ddecoder, pyooz, numpy, Pillow, lz4, openpyxl,
+SciPy, three.js.
+
+Ce que nous avons écrit est libre de droit (CC0, fichier LICENSE).
+
+Projet de fan, sans lien avec Nintendo, GAME FREAK ou The Pokémon Company.
+
+
+================================================================================
+12. CARTE DES FICHIERS
+================================================================================
+
+A. LES ÉTAPES DE LA BIBLIOTHÈQUE
+  LANCER.bat (ou lancer.py) installe les bibliothèques manquantes, puis lance :
+
+  LANCER.bat tout              tout ce qui suit, dans l'ordre
+  LANCER.bat epee       retrouver_noms_animations.py (1re fois), convertir_gfpak.py
+  LANCER.bat violet  retrouver_noms_animations.py (1re fois), puis
+                                  convertir_trinity.py pour Violet, Z-A et Arceus
+  LANCER.bat ultra         convertir_ul.py, convertir_rosa.py
+  LANCER.bat perle       convertir_bdsp.py
+  LANCER.bat chimeres    assembler_chimere.py, correctifs.py
+
+B. LES .PY DE LA BIBLIOTHÈQUE (dans ROMS\outils\convertisseur_switch\)
+
+  Lire les archives
+    gfpak.py    .gfpak d'Épée et d'Arceus        trpak.py   .trpfd / .trpfs de Violet et Z-A
+    lpa.py      Arceus, présenté comme Violet    garc.py    archives 3DS et LZ11
+    fb.py       lecteur FlatBuffers minimal, sans dépendance : base de tous les
+                formats Switch de Game Freak
+
+  Lire modèles, textures et animations
+    gfbmdl.py, gfbanm.py, bntx.py   Épée (bntx.py : aussi Violet, Z-A et Arceus)
+    trinity.py                      modèles, matériaux et animations d'os Trinity
+    tracm.py    visibilité et décalages d'UV des yeux (.tracm). Bits rangés par octets ;
+                après le dernier bit écrit, le morceau GARDE son dernier état.
+    gfl2.py, bch.py                 modèles 3DS (Ultra-Lune ; Saphir Alpha)
+    gfmotion.py animations 3DS : courbes d'Hermite, calculées à chaque image car le
+                glTF ne connaît que le linéaire. Rotation « axe » : l'angle vaut
+                2 x la longueur du vecteur ; sinon Euler, q = Qz.Qy.Qx.
+    bdsp_anim.py  clips Unity de Diamant/Perle. Les os « CusAnimMat_... » et
+                « CusAnimVis_... » ne sont pas de vrais os : leur position porte un
+                réglage de matériau ou une visibilité.
+
+  Écrire le .glb
+    glb.py               lecture, écriture et images : le socle commun ; une image n'est compressée qu'une fois
+    eclairages.py        lumières que le jeu change pendant une animation
+    vers_glb.py          Épée et Diamant/Perle        vers_glb_trinity.py   Violet, Z-A, Arceus
+    vers_glb_3ds.py      met un modèle 3DS dans la structure d'Épée, puis appelle
+                         vers_glb.py : toutes ses corrections servent aussi à la 3DS
+    texenv.py            mélange de textures 3DS      pochoir.py            flammes 3DS
+
+  Assembler
+    fusion_shiny.py      normal + chromatique dans un seul fichier
+    catalogue.py         vrais numéros du Pokédex, lus dans les catalogues des jeux
+    assembler_chimere.py lit le plan Excel, choisit les sources, lance le transfert
+    transfert_animations.py, transfert_prepare.py, transfert_exact.py      partie 8
+    correctifs.py        règles par Pokémon (regles_correctifs.json) ; paupieres.py : clignements de Violet
+    regards.py           yeux et bouche des animations venues d'un autre jeu
+    compense.py          os étirés entre deux images clés
+    greffe.py            ajoute à un modèle des morceaux d'un autre jeu : les étoiles de
+                         Cosmog, effet d'écran dans Épée, vrais morceaux dans Violet.
+                         Même taille, même sol, os reliés par nom puis par position.
+
+  Aides
+    memoire.py                     nombre de conversions en même temps
+    retrouver_noms_animations.py   noms à partir des empreintes
+
+C. LES AUTRES ÉTAPES
+  Téracristal et Dynamax sont expliqués dans SHADERS.md, la démarche dans METHODE.md.
+    LANCER.bat tera       Téracristal
+    LANCER.bat dynamax    nuage du Dynamax
+    LANCER.bat photos     photographie tous les modèles et signale les suspects

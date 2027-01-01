@@ -1,0 +1,579 @@
+{
+ "_explication": "Morceaux dont l'affichage ne vient d'aucun reglage du jeu (relevé a la main). Cle : nom du modele converti (sans .glb ni _rare). 'caches_au_repos' : morceaux invisibles par defaut. 'apparaissent_pendant' : morceau -> motifs des animations ou il apparait (ba20 = attaque physique, ba21 = attaque speciale...). 'note' : pour notre moteur. 'lumieres' : matériau -> lumière au repos (0 à 1) et animations où elle est pleine. 'couches_decalees' : matériau -> décalage vertical de la 2e couche pendant certaines animations. 'coques_inversees' : boules emboîtées, seule la face du fond est dessinée. 'couleurs_par_sommet' : lueur dont la base donne la forme et la 2e couche la couleur. 'opacites' : matériau de verre -> opacité (le jeu le calcule par réfraction). 'bruit_montant' : brume colorée qui monte du bas du modèle (rejouée par la page). 'melange_normal' : lueur rendue en transparence simple.",
+ "pm0770_12_00": {
+  "opacite_animee": {
+   "eff_eye": 1.0,
+   "eff_body_d": 0.0
+  }
+ },
+ "pm0770_11_00": {
+  "sixieme_calque": [
+   "body_a_00"
+  ],
+  "opacite_animee": {
+   "eff_body_d": 0.0
+  },
+  "lueur_attaque": [
+   "body_b_01"
+  ]
+ },
+ "pm0770_13_00": {
+  "sixieme_calque": [
+   "body_a_02",
+   "body_b"
+  ],
+  "lueur_en_combat": [
+   "body_b",
+   "body_a_01"
+  ],
+  "note": "Zygarde Parfait : cape et queue mates sur HOME ; Z-A laisse leur lueur toujours allumée dans ses réglages. Allumée ici pendant les attaques, la charge et le cri (demande de l'utilisateur)."
+ },
+ "pm0768_00": {
+  "note": "Xerneas : deux états dans un seul modèle, comme dans Z-A. Calme : HornASkin visible, HornInc cachés, bois éteints. Déchaîné : l'inverse, bois crème. loop01_start / loop01_end : passage de l'un à l'autre. Taches du dos (BackIncSkin / BodyD) : l'opacité du jeu les montre pendant le cri et les attaques à distance.",
+  "etats": {
+   "calme": "pm0768_00_HornASkin",
+   "dechaine": "pm0768_00_HornIncASkin",
+   "taches": "BodyD",
+   "bois": "BodyCInc"
+  },
+  "couleurs_par_sommet": [
+   "BodyD"
+  ]
+ },
+ "pm0025_16": {
+  "caches_au_repos": [
+   "pm0025_16_BodyIncSkin"
+  ],
+  "apparaissent_pendant": {
+   "pm0025_16_BodyIncSkin": []
+  },
+  "note": "Pikachu Catcheur (Saphir Alpha) : lueur electrique des joues (couche « Inc »), eteinte au repos. Les joues sont peintes dans la texture du corps, dans le trou du masque ; la lueur, affichee en permanence, recouvrait le bord du masque."
+ },
+ "pm0850_00": {
+  "lumieres": {
+   "Eye": {
+    "repos": 1
+   },
+   "REye": {
+    "repos": 1
+   },
+   "LEye": {
+    "repos": 1
+   }
+  },
+  "note": "Araqua : yeux bleu clair et un peu lumineux dans HOME et dans Violet ; Épée les éteint (yeux noirs)."
+ },
+ "pm0916_81_00": {
+  "lumieres": {
+   "BodyAInc": {
+    "repos": 0,
+    "pleine_pendant": [
+     "ba02",
+     "ba20",
+     "ba21"
+    ]
+   },
+   "BodyBInc": {
+    "repos": 0,
+    "pleine_pendant": [
+     "ba02",
+     "ba20",
+     "ba21"
+    ]
+   }
+  },
+  "note": "Scolocendre Gigamax : dos rouge au repos (HOME), incandescent pendant les attaques et le cri."
+ },
+ "pm0355_00": {
+  "coques_inversees": [
+   "BodyBIncNon"
+  ],
+  "note": "Skelénox : œil en cercles concentriques (HOME)."
+ },
+ "pm0883_00": {
+  "couches_decalees": {
+   "BodyA": {
+    "dv": 0.5,
+    "pendant": [
+     "ba02",
+     "ba20",
+     "ba21",
+     "ba10_waitB",
+     "kw30",
+     "kw36"
+    ]
+   },
+   "BodyAVco": {
+    "dv": 0.5,
+    "pendant": [
+     "ba02",
+     "ba20",
+     "ba21",
+     "ba10_waitB",
+     "kw30",
+     "kw36"
+    ]
+   }
+  },
+  "note": "Marshadow : la texture de la 2e couche a deux moitiés, grise (calme) et noire/verte/jaune (énervé : attaques, cri, colère)."
+ },
+ "pm1070_00_00": {
+  "opacites": {
+   "body_02": 0.55
+  },
+  "note": "Corne de cristal : les yeux jaunes se voient au travers (HOME). Le jeu le fait par réfraction ; ici, simple transparence."
+ },
+ "pm1071_00_00": {
+  "opacites": {
+   "body_b_01": 0.55
+  },
+  "note": "Corne de cristal : les yeux jaunes se voient au travers (HOME). Le jeu le fait par réfraction ; ici, simple transparence."
+ },
+ "pm1071_51_00": {
+  "opacites": {
+   "body_a_02": 0.55
+  },
+  "note": "Corne de cristal : les yeux jaunes se voient au travers (HOME). Le jeu le fait par réfraction ; ici, simple transparence."
+ },
+ "pm0094_81_00": {
+  "calque_oeil_aligne": {
+   "LAEyeVco": -0.5,
+   "RAEyeVco": -0.5
+  },
+  "bruit_montant": {
+   "BodyAVco": {
+    "couleur": [
+     1.0,
+     0.2,
+     0.85
+    ],
+    "bas": -45.0,
+    "haut": 95.0,
+    "force": 0.8,
+    "echelle": 0.03
+   }
+  },
+  "note": "Ectoplasma Gigamax : bas du corps rose vif, haut violet sombre (HOME)."
+ },
+ "pm0772_51_00": {
+  "opacites": {
+   "body_c": 0.65
+  },
+  "note": "Méga-Diancie : rubans du voile translucides (HOME).",
+  "lueur_attaque": [
+   "body_d_00",
+   "body_d_01",
+   "body_d_02"
+  ]
+ },
+ "pm0351_01": {
+  "coques_inversees": [
+   "BodyBNon",
+   "BodyAUniranNon"
+  ],
+  "note": "Morphéo : boule intérieure visible à travers la coque (HOME). Dans la 3DS, la coque du fond et le contour sont dessinés avant la boule, sans profondeur : ici, on n'en garde que le fond.",
+  "opacites": {
+   "BodyAUniran00": 0.3
+  }
+ },
+ "pm0351_02": {
+  "coques_inversees": [
+   "BodyBNon",
+   "BodyAPowalenNon"
+  ],
+  "opacites": {
+   "BodyAPowalen": 0.4
+  },
+  "note": "Morphéo : boule intérieure visible à travers la coque (HOME). Dans la 3DS, la coque du fond et le contour sont dessinés avant la boule, sans profondeur : ici, on n'en garde que le fond."
+ },
+ "pm0351_03": {
+  "coques_inversees": [
+   "BodyAUniranNon"
+  ],
+  "note": "Morphéo : boule intérieure visible à travers la coque (HOME). Dans la 3DS, la coque du fond et le contour sont dessinés avant la boule, sans profondeur : ici, on n'en garde que le fond.",
+  "opacites": {
+   "BodyAUniran00": 0.35
+  }
+ },
+ "pm0347_00": {
+  "coques_inversees": [
+   "BodyAParasVco00"
+  ],
+  "note": "Anorith : globe de l'œil, on n'en garde que le fond, sinon il couvrait la pupille."
+ },
+ "pm0488_00": {
+  "melange_normal": [
+   "EffPokabu"
+  ],
+  "note": "Cresselia : arcs roses et blancs (HOME), trop blancs en lumière additive sur fond clair."
+ },
+ "pm0157_00_41": {
+  "montres_au_repos": [
+   "pm0157_00_41_flame_a_01_mesh",
+   "pm0157_00_41_flame_a_02_mesh",
+   "pm0157_00_41_flame_a_03_mesh",
+   "pm0157_00_41_flame_b_mesh",
+   "pm0157_00_41_flame_a_01_mesh_shape",
+   "pm0157_00_41_flame_a_02_mesh_shape",
+   "pm0157_00_41_flame_a_03_mesh_shape",
+   "pm0157_00_41_flame_b_mesh_shape"
+  ],
+  "note": "Typhlosion de Hisui : flammes toujours visibles (HOME), sauf flame_a_04 : cette boule est posée à l'origine du modèle, le jeu ne la montre que lancée.",
+  "poussee_par_sommet": [
+   "fire"
+  ]
+ },
+ "pm0383_51_00": {
+  "eclat": {
+   "body_a_00": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_a_01": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_a_02": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_b_00": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_b_03": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   }
+  },
+  "note": "Primo-Groudon : peau de rubis (MetallicLayer1 0,75 dans Z-A)."
+ },
+ "pm0382_51_00": {
+  "eclat": {
+   "body_a_00": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_a_01": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_b_00": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_b_01": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   },
+   "body_b_02": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.35
+   }
+  },
+  "couleurs_couches": {
+   "body_a_00": {
+    "BaseColorLayer1": [
+     0.02,
+     0.06,
+     0.42,
+     1.0
+    ]
+   },
+   "body_a_01": {
+    "BaseColorLayer1": [
+     0.02,
+     0.06,
+     0.42,
+     1.0
+    ]
+   },
+   "body_b_00": {
+    "BaseColorLayer1": [
+     0.02,
+     0.06,
+     0.42,
+     1.0
+    ]
+   },
+   "body_b_01": {
+    "BaseColorLayer1": [
+     0.02,
+     0.06,
+     0.42,
+     1.0
+    ]
+   },
+   "body_b_02": {
+    "BaseColorLayer1": [
+     0.02,
+     0.06,
+     0.42,
+     1.0
+    ]
+   }
+  },
+  "note": "Primo-Kyogre : peau de saphir (metal du jeu) et bleu de HOME ; Z-A donne un violet qui ne devient bleu que par les reflets de son ciel."
+ },
+ "pm0383_00_00": {
+  "eclat": {
+   "BodyASpc00": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   },
+   "BodyASpc01": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   },
+   "BodyCSpcVco00": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   },
+   "BodyCSpcVco01": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   }
+  },
+  "note": "Groudon : eclat rubis (matieres « Spc » = brillantes)."
+ },
+ "pm0382_00_00": {
+  "eclat": {
+   "BodyATattu": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   },
+   "BodyATattuVco": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   },
+   "BodyBTattu": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   },
+   "BodyCTattu": {
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.38
+   }
+  },
+  "note": "Kyogre : eclat saphir."
+ },
+ "pm0873_00": {
+  "os_comme_attente": [
+   "LFingerB",
+   "LFingerC",
+   "LFingerD",
+   "LToeB",
+   "LToeC",
+   "LToeD",
+   "RFingerB",
+   "RFingerC",
+   "RFingerD",
+   "RToeB",
+   "RToeC",
+   "RToeD"
+  ],
+  "note": "Solgaleo : griffes repliées pendant l'attaque signature (le jeu n'y donne aucune consigne aux pattes).",
+  "decalages_exacts": [
+   "Eye"
+  ],
+  "cases_essai": {
+   "Eye": [
+    0.32,
+    0.48
+   ]
+  }
+ },
+ "pm0874_00": {
+  "prolonge": {
+   "BodyBInc01": {
+    "depuis": 3.3,
+    "jusqua": 4.8,
+    "fermeture": 0.35
+   }
+  },
+  "note": "Lunala : la Pleine Lune dure jusqu'à la fermeture du 3e œil.",
+  "melange_normal": [
+   "BodyBInc01"
+  ],
+  "decalages_exacts": [
+   "Eye",
+   "Mouth"
+  ],
+  "cases_essai": {
+   "Mouth": [
+    0.68,
+    0.92
+   ]
+  }
+ },
+ "pm0872_00": {
+  "decalages_exacts": [
+   "BodyStarVco"
+  ],
+  "note": "Cosmovum : les étoiles filantes coulent vers le noyau."
+ },
+ "pm0956_81_00": {
+  "lumiere_sur_la_couche": [
+   "BodyB"
+  ]
+ },
+ "pm1090_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye"
+  ],
+  "sans_pupille": [
+   4,
+   5,
+   6
+  ]
+ },
+ "pm1091_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye"
+  ]
+ },
+ "pm1092_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye"
+  ]
+ },
+ "pm1093_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye"
+  ]
+ },
+ "pm1095_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye"
+  ]
+ },
+ "pm1096_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye"
+  ]
+ },
+ "pm1097_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye"
+  ]
+ },
+ "pm1094_00_00": {
+  "yeux_en_cases": [
+   "l_eye",
+   "r_eye",
+   "eye_b"
+  ],
+  "trame": {
+   "pm1094_00_00_body_a_01_lym.bntx": [
+    144,
+    144
+   ],
+   "pm1094_00_00_eye_a_lym.bntx": [
+    72,
+    144
+   ],
+   "pm1094_00_00_eye_b_lym.bntx": [
+    72,
+    144
+   ]
+  }
+ },
+ "pm1108_00_00": {
+  "poussee_par_sommet": [
+   "body_a_00",
+   "fire"
+  ],
+  "lumieres_recouvertes": [
+   "body_a_00"
+  ]
+ },
+ "pm1109_00_00": {
+  "poussee_par_sommet": [
+   "body_a_00",
+   "fire"
+  ],
+  "lumieres_recouvertes": [
+   "body_a_00"
+  ]
+ },
+ "pm0384_51_00": {
+  "poussee_par_sommet": [
+   "beam_a"
+  ],
+  "cristal_reflets": [
+   "body_b_01"
+  ]
+ },
+ "pm0770_51_00": {
+  "poussee_par_sommet": [
+   "body_a_00"
+  ]
+ },
+ "pm1056_51_00": {
+  "poussee_par_sommet": [
+   "body_e"
+  ]
+ },
+ "pm1107_00_00": {
+  "poussee_par_sommet": [
+   "body_04"
+  ]
+ },
+ "pm0628_00_41": {
+  "poussee_par_sommet": [
+   "effect"
+  ]
+ },
+ "pm1006_11_41": {
+  "poussee_par_sommet": [
+   "effect"
+  ]
+ },
+ "pm1006_12_41": {
+  "poussee_par_sommet": [
+   "effect"
+  ]
+ },
+ "pm1027_00_00": {
+  "poussee_par_sommet": [
+   "smoke"
+  ],
+  "pas_un_gaz": [
+   "smoke"
+  ],
+  "coeur_cache": [
+   "body_b_02"
+  ]
+ },
+ "pm0065_51_00": {
+  "lueur_attaque": [
+   "body_a_01"
+  ]
+ },
+ "pm0121_51_00": {
+  "lueur_attaque": [
+   "body_c"
+  ],
+  "extinction": [
+   "body_c"
+  ]
+ },
+ "pm0149_51_00": {
+  "lueur_attaque": [
+   "body_c"
+  ]
+ },
+ "pm1130_11_00": {
+  "lueur_attaque": [
+   "body_a_01",
+   "body_a_02"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "_explication": "Animations au meme mouvement d'un jeu a l'autre (reperees a l'oeil). Toutes sont gardees ; elles sont seulement indexees ensemble. Forme : JEU:nom_dans_le_jeu.",
+ "395": [
+  [
+   "SV:defaultwait01_loop",
+   "USUM:combat_00"
+  ],
+  [
+   "SV:attack01",
+   "USUM:combat_08"
+  ],
+  [
+   "SV:damage01",
+   "USUM:combat_16"
+  ],
+  [
+   "SV:glad01",
+   "USUM:recre_12"
+  ],
+  [
+   "SV:hate01",
+   "USUM:recre_09"
+  ],
+  [
+   "SV:rangeattack01",
+   "USUM:combat_12"
+  ],
+  [
+   "USUM:paquet3_00",
+   "USUM:recre_00"
+  ],
+  [
+   "USUM:paquet3_17",
+   "USUM:paquet4_61"
+  ]
+ ]
+}
